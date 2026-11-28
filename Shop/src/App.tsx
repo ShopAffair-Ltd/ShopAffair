@@ -40,6 +40,7 @@ import DepositModal from './components/modals/DepositModal';
 import TransferModal from './components/modals/TransferModal';
 import RedeemPromoModal from './components/modals/RedeemPromoModal';
 import WalletCallback from './components/wallet/WalletCallback';
+import ErrorBoundary from './components/ErrorBoundary';
 
 import { UserProfile } from './types';
 import { api } from './services/api';
@@ -563,7 +564,7 @@ export default function App() {
           <AdminPortal />
         </div>
       ) : (
-        <>
+        <ErrorBoundary>
           <Routes>
             <Route path="/market" element={<MarketRoute />} />
             <Route
@@ -656,7 +657,7 @@ export default function App() {
             />
             <Route path="*" element={<Navigate to="/market" replace />} />
           </Routes>
-        </>
+        </ErrorBoundary>
       )}
     </>
   );

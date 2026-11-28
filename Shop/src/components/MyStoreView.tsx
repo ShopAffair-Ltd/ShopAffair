@@ -239,6 +239,8 @@ export default function MyStoreView() {
     };
   }, [activeProfile?.username]);
 
+  const isStoreActive = Boolean(activeProfile?.isPro && !subStatus?.isExpired);
+
   // Own inventory: real products from this seller (case-insensitive + by sellerId)
   const storeProducts = activeProfile
     ? products.filter(
@@ -252,7 +254,7 @@ export default function MyStoreView() {
     if (activeCategoryChip === 'Sales Offers') return p.tradeType === 'Supply' || !p.tradeType;
     if (activeCategoryChip === 'Purchase Offers') return p.tradeType === 'Request';
     if (activeCategoryChip === 'Private') return p.visibility === 'PRIVATE' || !isStoreActive;
-    return p.category.toLowerCase() === activeCategoryChip.toLowerCase();
+    return (p.category ?? '').toLowerCase() === activeCategoryChip.toLowerCase();
   });
 
   const totalSales = storeProducts.reduce((sum, p) => sum + p.salesCount, 0);
@@ -269,8 +271,6 @@ export default function MyStoreView() {
     if (!activeProfile) return;
     setShowStoreQrModal(true);
   };
-
-  const isStoreActive = Boolean(activeProfile?.isPro && !subStatus?.isExpired);
 
   // ---- Wall handlers ------------------------------------------------------
 
