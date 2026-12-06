@@ -71,3 +71,11 @@ export const requireAdmin = (req: Request, res: Response, next: NextFunction) =>
   }
   next();
 };
+
+export const requireSupportOrAdmin = (req: Request, res: Response, next: NextFunction) => {
+  if (!req.user || (req.user.role !== 'admin' && req.user.role !== 'support')) {
+    res.status(403).json({ message: 'Customer service or admin access required' });
+    return;
+  }
+  next();
+};

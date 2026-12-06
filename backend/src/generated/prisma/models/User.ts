@@ -67,6 +67,10 @@ export type UserMinAggregateOutputType = {
   frozenReason: string | null
   frozenAt: Date | null
   frozenById: string | null
+  transfersFrozen: boolean | null
+  transfersFrozenReason: string | null
+  withdrawalsFrozen: boolean | null
+  withdrawalsFrozenReason: string | null
   bankName: string | null
   accountNumber: string | null
   paystackCustomerCode: string | null
@@ -119,6 +123,10 @@ export type UserMaxAggregateOutputType = {
   frozenReason: string | null
   frozenAt: Date | null
   frozenById: string | null
+  transfersFrozen: boolean | null
+  transfersFrozenReason: string | null
+  withdrawalsFrozen: boolean | null
+  withdrawalsFrozenReason: string | null
   bankName: string | null
   accountNumber: string | null
   paystackCustomerCode: string | null
@@ -171,6 +179,10 @@ export type UserCountAggregateOutputType = {
   frozenReason: number
   frozenAt: number
   frozenById: number
+  transfersFrozen: number
+  transfersFrozenReason: number
+  withdrawalsFrozen: number
+  withdrawalsFrozenReason: number
   bankName: number
   accountNumber: number
   paystackCustomerCode: number
@@ -249,6 +261,10 @@ export type UserMinAggregateInputType = {
   frozenReason?: true
   frozenAt?: true
   frozenById?: true
+  transfersFrozen?: true
+  transfersFrozenReason?: true
+  withdrawalsFrozen?: true
+  withdrawalsFrozenReason?: true
   bankName?: true
   accountNumber?: true
   paystackCustomerCode?: true
@@ -301,6 +317,10 @@ export type UserMaxAggregateInputType = {
   frozenReason?: true
   frozenAt?: true
   frozenById?: true
+  transfersFrozen?: true
+  transfersFrozenReason?: true
+  withdrawalsFrozen?: true
+  withdrawalsFrozenReason?: true
   bankName?: true
   accountNumber?: true
   paystackCustomerCode?: true
@@ -353,6 +373,10 @@ export type UserCountAggregateInputType = {
   frozenReason?: true
   frozenAt?: true
   frozenById?: true
+  transfersFrozen?: true
+  transfersFrozenReason?: true
+  withdrawalsFrozen?: true
+  withdrawalsFrozenReason?: true
   bankName?: true
   accountNumber?: true
   paystackCustomerCode?: true
@@ -492,6 +516,10 @@ export type UserGroupByOutputType = {
   frozenReason: string | null
   frozenAt: Date | null
   frozenById: string | null
+  transfersFrozen: boolean
+  transfersFrozenReason: string | null
+  withdrawalsFrozen: boolean
+  withdrawalsFrozenReason: string | null
   bankName: string | null
   accountNumber: string | null
   paystackCustomerCode: string | null
@@ -567,6 +595,10 @@ export type UserWhereInput = {
   frozenReason?: Prisma.StringNullableFilter<"User"> | string | null
   frozenAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   frozenById?: Prisma.StringNullableFilter<"User"> | string | null
+  transfersFrozen?: Prisma.BoolFilter<"User"> | boolean
+  transfersFrozenReason?: Prisma.StringNullableFilter<"User"> | string | null
+  withdrawalsFrozen?: Prisma.BoolFilter<"User"> | boolean
+  withdrawalsFrozenReason?: Prisma.StringNullableFilter<"User"> | string | null
   bankName?: Prisma.StringNullableFilter<"User"> | string | null
   accountNumber?: Prisma.StringNullableFilter<"User"> | string | null
   paystackCustomerCode?: Prisma.StringNullableFilter<"User"> | string | null
@@ -654,6 +686,10 @@ export type UserOrderByWithRelationInput = {
   frozenReason?: Prisma.SortOrderInput | Prisma.SortOrder
   frozenAt?: Prisma.SortOrderInput | Prisma.SortOrder
   frozenById?: Prisma.SortOrderInput | Prisma.SortOrder
+  transfersFrozen?: Prisma.SortOrder
+  transfersFrozenReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  withdrawalsFrozen?: Prisma.SortOrder
+  withdrawalsFrozenReason?: Prisma.SortOrderInput | Prisma.SortOrder
   bankName?: Prisma.SortOrderInput | Prisma.SortOrder
   accountNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   paystackCustomerCode?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -744,6 +780,10 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   frozenReason?: Prisma.StringNullableFilter<"User"> | string | null
   frozenAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   frozenById?: Prisma.StringNullableFilter<"User"> | string | null
+  transfersFrozen?: Prisma.BoolFilter<"User"> | boolean
+  transfersFrozenReason?: Prisma.StringNullableFilter<"User"> | string | null
+  withdrawalsFrozen?: Prisma.BoolFilter<"User"> | boolean
+  withdrawalsFrozenReason?: Prisma.StringNullableFilter<"User"> | string | null
   bankName?: Prisma.StringNullableFilter<"User"> | string | null
   accountNumber?: Prisma.StringNullableFilter<"User"> | string | null
   paystackCustomerCode?: Prisma.StringNullableFilter<"User"> | string | null
@@ -831,6 +871,10 @@ export type UserOrderByWithAggregationInput = {
   frozenReason?: Prisma.SortOrderInput | Prisma.SortOrder
   frozenAt?: Prisma.SortOrderInput | Prisma.SortOrder
   frozenById?: Prisma.SortOrderInput | Prisma.SortOrder
+  transfersFrozen?: Prisma.SortOrder
+  transfersFrozenReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  withdrawalsFrozen?: Prisma.SortOrder
+  withdrawalsFrozenReason?: Prisma.SortOrderInput | Prisma.SortOrder
   bankName?: Prisma.SortOrderInput | Prisma.SortOrder
   accountNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   paystackCustomerCode?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -891,6 +935,10 @@ export type UserScalarWhereWithAggregatesInput = {
   frozenReason?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   frozenAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   frozenById?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  transfersFrozen?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
+  transfersFrozenReason?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  withdrawalsFrozen?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
+  withdrawalsFrozenReason?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   bankName?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   accountNumber?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   paystackCustomerCode?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
@@ -942,6 +990,10 @@ export type UserCreateInput = {
   draftExpiresAt?: Date | string | null
   frozenReason?: string | null
   frozenAt?: Date | string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -1029,6 +1081,10 @@ export type UserUncheckedCreateInput = {
   frozenReason?: string | null
   frozenAt?: Date | string | null
   frozenById?: string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -1114,6 +1170,10 @@ export type UserUpdateInput = {
   draftExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1201,6 +1261,10 @@ export type UserUncheckedUpdateInput = {
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1287,6 +1351,10 @@ export type UserCreateManyInput = {
   frozenReason?: string | null
   frozenAt?: Date | string | null
   frozenById?: string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -1338,6 +1406,10 @@ export type UserUpdateManyMutationInput = {
   draftExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1390,6 +1462,10 @@ export type UserUncheckedUpdateManyInput = {
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1457,6 +1533,10 @@ export type UserCountOrderByAggregateInput = {
   frozenReason?: Prisma.SortOrder
   frozenAt?: Prisma.SortOrder
   frozenById?: Prisma.SortOrder
+  transfersFrozen?: Prisma.SortOrder
+  transfersFrozenReason?: Prisma.SortOrder
+  withdrawalsFrozen?: Prisma.SortOrder
+  withdrawalsFrozenReason?: Prisma.SortOrder
   bankName?: Prisma.SortOrder
   accountNumber?: Prisma.SortOrder
   paystackCustomerCode?: Prisma.SortOrder
@@ -1521,6 +1601,10 @@ export type UserMaxOrderByAggregateInput = {
   frozenReason?: Prisma.SortOrder
   frozenAt?: Prisma.SortOrder
   frozenById?: Prisma.SortOrder
+  transfersFrozen?: Prisma.SortOrder
+  transfersFrozenReason?: Prisma.SortOrder
+  withdrawalsFrozen?: Prisma.SortOrder
+  withdrawalsFrozenReason?: Prisma.SortOrder
   bankName?: Prisma.SortOrder
   accountNumber?: Prisma.SortOrder
   paystackCustomerCode?: Prisma.SortOrder
@@ -1573,6 +1657,10 @@ export type UserMinOrderByAggregateInput = {
   frozenReason?: Prisma.SortOrder
   frozenAt?: Prisma.SortOrder
   frozenById?: Prisma.SortOrder
+  transfersFrozen?: Prisma.SortOrder
+  transfersFrozenReason?: Prisma.SortOrder
+  withdrawalsFrozen?: Prisma.SortOrder
+  withdrawalsFrozenReason?: Prisma.SortOrder
   bankName?: Prisma.SortOrder
   accountNumber?: Prisma.SortOrder
   paystackCustomerCode?: Prisma.SortOrder
@@ -2243,6 +2331,10 @@ export type UserCreateWithoutFrozenUsersInput = {
   draftExpiresAt?: Date | string | null
   frozenReason?: string | null
   frozenAt?: Date | string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -2329,6 +2421,10 @@ export type UserUncheckedCreateWithoutFrozenUsersInput = {
   frozenReason?: string | null
   frozenAt?: Date | string | null
   frozenById?: string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -2418,6 +2514,10 @@ export type UserCreateWithoutFrozenByInput = {
   draftExpiresAt?: Date | string | null
   frozenReason?: string | null
   frozenAt?: Date | string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -2503,6 +2603,10 @@ export type UserUncheckedCreateWithoutFrozenByInput = {
   draftExpiresAt?: Date | string | null
   frozenReason?: string | null
   frozenAt?: Date | string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -2609,6 +2713,10 @@ export type UserUpdateWithoutFrozenUsersInput = {
   draftExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2695,6 +2803,10 @@ export type UserUncheckedUpdateWithoutFrozenUsersInput = {
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2799,6 +2911,10 @@ export type UserScalarWhereInput = {
   frozenReason?: Prisma.StringNullableFilter<"User"> | string | null
   frozenAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   frozenById?: Prisma.StringNullableFilter<"User"> | string | null
+  transfersFrozen?: Prisma.BoolFilter<"User"> | boolean
+  transfersFrozenReason?: Prisma.StringNullableFilter<"User"> | string | null
+  withdrawalsFrozen?: Prisma.BoolFilter<"User"> | boolean
+  withdrawalsFrozenReason?: Prisma.StringNullableFilter<"User"> | string | null
   bankName?: Prisma.StringNullableFilter<"User"> | string | null
   accountNumber?: Prisma.StringNullableFilter<"User"> | string | null
   paystackCustomerCode?: Prisma.StringNullableFilter<"User"> | string | null
@@ -2850,6 +2966,10 @@ export type UserCreateWithoutFollowingInput = {
   draftExpiresAt?: Date | string | null
   frozenReason?: string | null
   frozenAt?: Date | string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -2936,6 +3056,10 @@ export type UserUncheckedCreateWithoutFollowingInput = {
   frozenReason?: string | null
   frozenAt?: Date | string | null
   frozenById?: string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -3025,6 +3149,10 @@ export type UserCreateWithoutFollowedByInput = {
   draftExpiresAt?: Date | string | null
   frozenReason?: string | null
   frozenAt?: Date | string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -3111,6 +3239,10 @@ export type UserUncheckedCreateWithoutFollowedByInput = {
   frozenReason?: string | null
   frozenAt?: Date | string | null
   frozenById?: string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -3211,6 +3343,10 @@ export type UserUpdateWithoutFollowingInput = {
   draftExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3297,6 +3433,10 @@ export type UserUncheckedUpdateWithoutFollowingInput = {
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3392,6 +3532,10 @@ export type UserUpdateWithoutFollowedByInput = {
   draftExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3478,6 +3622,10 @@ export type UserUncheckedUpdateWithoutFollowedByInput = {
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3562,6 +3710,10 @@ export type UserCreateWithoutReviewsGivenInput = {
   draftExpiresAt?: Date | string | null
   frozenReason?: string | null
   frozenAt?: Date | string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -3648,6 +3800,10 @@ export type UserUncheckedCreateWithoutReviewsGivenInput = {
   frozenReason?: string | null
   frozenAt?: Date | string | null
   frozenById?: string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -3737,6 +3893,10 @@ export type UserCreateWithoutReviewsReceivedInput = {
   draftExpiresAt?: Date | string | null
   frozenReason?: string | null
   frozenAt?: Date | string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -3823,6 +3983,10 @@ export type UserUncheckedCreateWithoutReviewsReceivedInput = {
   frozenReason?: string | null
   frozenAt?: Date | string | null
   frozenById?: string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -3923,6 +4087,10 @@ export type UserUpdateWithoutReviewsGivenInput = {
   draftExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4009,6 +4177,10 @@ export type UserUncheckedUpdateWithoutReviewsGivenInput = {
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4104,6 +4276,10 @@ export type UserUpdateWithoutReviewsReceivedInput = {
   draftExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4190,6 +4366,10 @@ export type UserUncheckedUpdateWithoutReviewsReceivedInput = {
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4274,6 +4454,10 @@ export type UserCreateWithoutReviewHelpfulVotesInput = {
   draftExpiresAt?: Date | string | null
   frozenReason?: string | null
   frozenAt?: Date | string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -4360,6 +4544,10 @@ export type UserUncheckedCreateWithoutReviewHelpfulVotesInput = {
   frozenReason?: string | null
   frozenAt?: Date | string | null
   frozenById?: string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -4460,6 +4648,10 @@ export type UserUpdateWithoutReviewHelpfulVotesInput = {
   draftExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4546,6 +4738,10 @@ export type UserUncheckedUpdateWithoutReviewHelpfulVotesInput = {
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4630,6 +4826,10 @@ export type UserCreateWithoutProductsInput = {
   draftExpiresAt?: Date | string | null
   frozenReason?: string | null
   frozenAt?: Date | string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -4716,6 +4916,10 @@ export type UserUncheckedCreateWithoutProductsInput = {
   frozenReason?: string | null
   frozenAt?: Date | string | null
   frozenById?: string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -4816,6 +5020,10 @@ export type UserUpdateWithoutProductsInput = {
   draftExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4902,6 +5110,10 @@ export type UserUncheckedUpdateWithoutProductsInput = {
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4986,6 +5198,10 @@ export type UserCreateWithoutFavoritesInput = {
   draftExpiresAt?: Date | string | null
   frozenReason?: string | null
   frozenAt?: Date | string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -5072,6 +5288,10 @@ export type UserUncheckedCreateWithoutFavoritesInput = {
   frozenReason?: string | null
   frozenAt?: Date | string | null
   frozenById?: string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -5172,6 +5392,10 @@ export type UserUpdateWithoutFavoritesInput = {
   draftExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5258,6 +5482,10 @@ export type UserUncheckedUpdateWithoutFavoritesInput = {
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5342,6 +5570,10 @@ export type UserCreateWithoutTradesCreatedInput = {
   draftExpiresAt?: Date | string | null
   frozenReason?: string | null
   frozenAt?: Date | string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -5428,6 +5660,10 @@ export type UserUncheckedCreateWithoutTradesCreatedInput = {
   frozenReason?: string | null
   frozenAt?: Date | string | null
   frozenById?: string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -5517,6 +5753,10 @@ export type UserCreateWithoutTradesBoughtInput = {
   draftExpiresAt?: Date | string | null
   frozenReason?: string | null
   frozenAt?: Date | string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -5603,6 +5843,10 @@ export type UserUncheckedCreateWithoutTradesBoughtInput = {
   frozenReason?: string | null
   frozenAt?: Date | string | null
   frozenById?: string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -5703,6 +5947,10 @@ export type UserUpdateWithoutTradesCreatedInput = {
   draftExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5789,6 +6037,10 @@ export type UserUncheckedUpdateWithoutTradesCreatedInput = {
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5884,6 +6136,10 @@ export type UserUpdateWithoutTradesBoughtInput = {
   draftExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5970,6 +6226,10 @@ export type UserUncheckedUpdateWithoutTradesBoughtInput = {
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -6054,6 +6314,10 @@ export type UserCreateWithoutBuyerOrdersInput = {
   draftExpiresAt?: Date | string | null
   frozenReason?: string | null
   frozenAt?: Date | string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -6140,6 +6404,10 @@ export type UserUncheckedCreateWithoutBuyerOrdersInput = {
   frozenReason?: string | null
   frozenAt?: Date | string | null
   frozenById?: string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -6229,6 +6497,10 @@ export type UserCreateWithoutSellerOrdersInput = {
   draftExpiresAt?: Date | string | null
   frozenReason?: string | null
   frozenAt?: Date | string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -6315,6 +6587,10 @@ export type UserUncheckedCreateWithoutSellerOrdersInput = {
   frozenReason?: string | null
   frozenAt?: Date | string | null
   frozenById?: string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -6415,6 +6691,10 @@ export type UserUpdateWithoutBuyerOrdersInput = {
   draftExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -6501,6 +6781,10 @@ export type UserUncheckedUpdateWithoutBuyerOrdersInput = {
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -6596,6 +6880,10 @@ export type UserUpdateWithoutSellerOrdersInput = {
   draftExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -6682,6 +6970,10 @@ export type UserUncheckedUpdateWithoutSellerOrdersInput = {
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -6766,6 +7058,10 @@ export type UserCreateWithoutChatRoomsInitiatedInput = {
   draftExpiresAt?: Date | string | null
   frozenReason?: string | null
   frozenAt?: Date | string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -6852,6 +7148,10 @@ export type UserUncheckedCreateWithoutChatRoomsInitiatedInput = {
   frozenReason?: string | null
   frozenAt?: Date | string | null
   frozenById?: string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -6941,6 +7241,10 @@ export type UserCreateWithoutChatRoomsJoinedInput = {
   draftExpiresAt?: Date | string | null
   frozenReason?: string | null
   frozenAt?: Date | string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -7027,6 +7331,10 @@ export type UserUncheckedCreateWithoutChatRoomsJoinedInput = {
   frozenReason?: string | null
   frozenAt?: Date | string | null
   frozenById?: string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -7116,6 +7424,10 @@ export type UserCreateWithoutChatRoomsCreatedInput = {
   draftExpiresAt?: Date | string | null
   frozenReason?: string | null
   frozenAt?: Date | string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -7202,6 +7514,10 @@ export type UserUncheckedCreateWithoutChatRoomsCreatedInput = {
   frozenReason?: string | null
   frozenAt?: Date | string | null
   frozenById?: string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -7291,6 +7607,10 @@ export type UserCreateWithoutCommunitiesApprovedInput = {
   draftExpiresAt?: Date | string | null
   frozenReason?: string | null
   frozenAt?: Date | string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -7377,6 +7697,10 @@ export type UserUncheckedCreateWithoutCommunitiesApprovedInput = {
   frozenReason?: string | null
   frozenAt?: Date | string | null
   frozenById?: string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -7477,6 +7801,10 @@ export type UserUpdateWithoutChatRoomsInitiatedInput = {
   draftExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -7563,6 +7891,10 @@ export type UserUncheckedUpdateWithoutChatRoomsInitiatedInput = {
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -7658,6 +7990,10 @@ export type UserUpdateWithoutChatRoomsJoinedInput = {
   draftExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -7744,6 +8080,10 @@ export type UserUncheckedUpdateWithoutChatRoomsJoinedInput = {
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -7839,6 +8179,10 @@ export type UserUpdateWithoutChatRoomsCreatedInput = {
   draftExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -7925,6 +8269,10 @@ export type UserUncheckedUpdateWithoutChatRoomsCreatedInput = {
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -8020,6 +8368,10 @@ export type UserUpdateWithoutCommunitiesApprovedInput = {
   draftExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -8106,6 +8458,10 @@ export type UserUncheckedUpdateWithoutCommunitiesApprovedInput = {
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -8190,6 +8546,10 @@ export type UserCreateWithoutChatParticipantsInput = {
   draftExpiresAt?: Date | string | null
   frozenReason?: string | null
   frozenAt?: Date | string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -8276,6 +8636,10 @@ export type UserUncheckedCreateWithoutChatParticipantsInput = {
   frozenReason?: string | null
   frozenAt?: Date | string | null
   frozenById?: string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -8376,6 +8740,10 @@ export type UserUpdateWithoutChatParticipantsInput = {
   draftExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -8462,6 +8830,10 @@ export type UserUncheckedUpdateWithoutChatParticipantsInput = {
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -8546,6 +8918,10 @@ export type UserCreateWithoutChatMessagesInput = {
   draftExpiresAt?: Date | string | null
   frozenReason?: string | null
   frozenAt?: Date | string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -8632,6 +9008,10 @@ export type UserUncheckedCreateWithoutChatMessagesInput = {
   frozenReason?: string | null
   frozenAt?: Date | string | null
   frozenById?: string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -8732,6 +9112,10 @@ export type UserUpdateWithoutChatMessagesInput = {
   draftExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -8818,6 +9202,10 @@ export type UserUncheckedUpdateWithoutChatMessagesInput = {
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -8902,6 +9290,10 @@ export type UserCreateWithoutChatInvitesInput = {
   draftExpiresAt?: Date | string | null
   frozenReason?: string | null
   frozenAt?: Date | string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -8988,6 +9380,10 @@ export type UserUncheckedCreateWithoutChatInvitesInput = {
   frozenReason?: string | null
   frozenAt?: Date | string | null
   frozenById?: string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -9088,6 +9484,10 @@ export type UserUpdateWithoutChatInvitesInput = {
   draftExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -9174,6 +9574,10 @@ export type UserUncheckedUpdateWithoutChatInvitesInput = {
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -9258,6 +9662,10 @@ export type UserCreateWithoutBlockingInput = {
   draftExpiresAt?: Date | string | null
   frozenReason?: string | null
   frozenAt?: Date | string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -9344,6 +9752,10 @@ export type UserUncheckedCreateWithoutBlockingInput = {
   frozenReason?: string | null
   frozenAt?: Date | string | null
   frozenById?: string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -9433,6 +9845,10 @@ export type UserCreateWithoutBlockedByInput = {
   draftExpiresAt?: Date | string | null
   frozenReason?: string | null
   frozenAt?: Date | string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -9519,6 +9935,10 @@ export type UserUncheckedCreateWithoutBlockedByInput = {
   frozenReason?: string | null
   frozenAt?: Date | string | null
   frozenById?: string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -9619,6 +10039,10 @@ export type UserUpdateWithoutBlockingInput = {
   draftExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -9705,6 +10129,10 @@ export type UserUncheckedUpdateWithoutBlockingInput = {
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -9800,6 +10228,10 @@ export type UserUpdateWithoutBlockedByInput = {
   draftExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -9886,6 +10318,10 @@ export type UserUncheckedUpdateWithoutBlockedByInput = {
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -9970,6 +10406,10 @@ export type UserCreateWithoutNotificationsInput = {
   draftExpiresAt?: Date | string | null
   frozenReason?: string | null
   frozenAt?: Date | string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -10056,6 +10496,10 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   frozenReason?: string | null
   frozenAt?: Date | string | null
   frozenById?: string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -10156,6 +10600,10 @@ export type UserUpdateWithoutNotificationsInput = {
   draftExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -10242,6 +10690,10 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -10326,6 +10778,10 @@ export type UserCreateWithoutAuditLogsActedByInput = {
   draftExpiresAt?: Date | string | null
   frozenReason?: string | null
   frozenAt?: Date | string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -10412,6 +10868,10 @@ export type UserUncheckedCreateWithoutAuditLogsActedByInput = {
   frozenReason?: string | null
   frozenAt?: Date | string | null
   frozenById?: string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -10501,6 +10961,10 @@ export type UserCreateWithoutAuditLogsAboutInput = {
   draftExpiresAt?: Date | string | null
   frozenReason?: string | null
   frozenAt?: Date | string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -10587,6 +11051,10 @@ export type UserUncheckedCreateWithoutAuditLogsAboutInput = {
   frozenReason?: string | null
   frozenAt?: Date | string | null
   frozenById?: string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -10687,6 +11155,10 @@ export type UserUpdateWithoutAuditLogsActedByInput = {
   draftExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -10773,6 +11245,10 @@ export type UserUncheckedUpdateWithoutAuditLogsActedByInput = {
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -10868,6 +11344,10 @@ export type UserUpdateWithoutAuditLogsAboutInput = {
   draftExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -10954,6 +11434,10 @@ export type UserUncheckedUpdateWithoutAuditLogsAboutInput = {
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -11038,6 +11522,10 @@ export type UserCreateWithoutWallPostsInput = {
   draftExpiresAt?: Date | string | null
   frozenReason?: string | null
   frozenAt?: Date | string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -11124,6 +11612,10 @@ export type UserUncheckedCreateWithoutWallPostsInput = {
   frozenReason?: string | null
   frozenAt?: Date | string | null
   frozenById?: string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -11224,6 +11716,10 @@ export type UserUpdateWithoutWallPostsInput = {
   draftExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -11310,6 +11806,10 @@ export type UserUncheckedUpdateWithoutWallPostsInput = {
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -11394,6 +11894,10 @@ export type UserCreateWithoutWallPostLikesInput = {
   draftExpiresAt?: Date | string | null
   frozenReason?: string | null
   frozenAt?: Date | string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -11480,6 +11984,10 @@ export type UserUncheckedCreateWithoutWallPostLikesInput = {
   frozenReason?: string | null
   frozenAt?: Date | string | null
   frozenById?: string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -11580,6 +12088,10 @@ export type UserUpdateWithoutWallPostLikesInput = {
   draftExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -11666,6 +12178,10 @@ export type UserUncheckedUpdateWithoutWallPostLikesInput = {
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -11750,6 +12266,10 @@ export type UserCreateWithoutWallPostCommentsInput = {
   draftExpiresAt?: Date | string | null
   frozenReason?: string | null
   frozenAt?: Date | string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -11836,6 +12356,10 @@ export type UserUncheckedCreateWithoutWallPostCommentsInput = {
   frozenReason?: string | null
   frozenAt?: Date | string | null
   frozenById?: string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -11936,6 +12460,10 @@ export type UserUpdateWithoutWallPostCommentsInput = {
   draftExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -12022,6 +12550,10 @@ export type UserUncheckedUpdateWithoutWallPostCommentsInput = {
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -12106,6 +12638,10 @@ export type UserCreateWithoutSubscriptionsInput = {
   draftExpiresAt?: Date | string | null
   frozenReason?: string | null
   frozenAt?: Date | string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -12192,6 +12728,10 @@ export type UserUncheckedCreateWithoutSubscriptionsInput = {
   frozenReason?: string | null
   frozenAt?: Date | string | null
   frozenById?: string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -12292,6 +12832,10 @@ export type UserUpdateWithoutSubscriptionsInput = {
   draftExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -12378,6 +12922,10 @@ export type UserUncheckedUpdateWithoutSubscriptionsInput = {
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -12462,6 +13010,10 @@ export type UserCreateWithoutWalletTransactionsInput = {
   draftExpiresAt?: Date | string | null
   frozenReason?: string | null
   frozenAt?: Date | string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -12548,6 +13100,10 @@ export type UserUncheckedCreateWithoutWalletTransactionsInput = {
   frozenReason?: string | null
   frozenAt?: Date | string | null
   frozenById?: string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -12648,6 +13204,10 @@ export type UserUpdateWithoutWalletTransactionsInput = {
   draftExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -12734,6 +13294,10 @@ export type UserUncheckedUpdateWithoutWalletTransactionsInput = {
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -12818,6 +13382,10 @@ export type UserCreateWithoutSupportTicketsInput = {
   draftExpiresAt?: Date | string | null
   frozenReason?: string | null
   frozenAt?: Date | string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -12904,6 +13472,10 @@ export type UserUncheckedCreateWithoutSupportTicketsInput = {
   frozenReason?: string | null
   frozenAt?: Date | string | null
   frozenById?: string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -13004,6 +13576,10 @@ export type UserUpdateWithoutSupportTicketsInput = {
   draftExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -13090,6 +13666,10 @@ export type UserUncheckedUpdateWithoutSupportTicketsInput = {
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -13174,6 +13754,10 @@ export type UserCreateWithoutSupportRepliesInput = {
   draftExpiresAt?: Date | string | null
   frozenReason?: string | null
   frozenAt?: Date | string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -13260,6 +13844,10 @@ export type UserUncheckedCreateWithoutSupportRepliesInput = {
   frozenReason?: string | null
   frozenAt?: Date | string | null
   frozenById?: string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -13360,6 +13948,10 @@ export type UserUpdateWithoutSupportRepliesInput = {
   draftExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -13446,6 +14038,10 @@ export type UserUncheckedUpdateWithoutSupportRepliesInput = {
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -13530,6 +14126,10 @@ export type UserCreateWithoutPlatformSettingsEditedInput = {
   draftExpiresAt?: Date | string | null
   frozenReason?: string | null
   frozenAt?: Date | string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -13616,6 +14216,10 @@ export type UserUncheckedCreateWithoutPlatformSettingsEditedInput = {
   frozenReason?: string | null
   frozenAt?: Date | string | null
   frozenById?: string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -13716,6 +14320,10 @@ export type UserUpdateWithoutPlatformSettingsEditedInput = {
   draftExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -13802,6 +14410,10 @@ export type UserUncheckedUpdateWithoutPlatformSettingsEditedInput = {
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -13886,6 +14498,10 @@ export type UserCreateWithoutPromoCodesCreatedInput = {
   draftExpiresAt?: Date | string | null
   frozenReason?: string | null
   frozenAt?: Date | string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -13972,6 +14588,10 @@ export type UserUncheckedCreateWithoutPromoCodesCreatedInput = {
   frozenReason?: string | null
   frozenAt?: Date | string | null
   frozenById?: string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -14072,6 +14692,10 @@ export type UserUpdateWithoutPromoCodesCreatedInput = {
   draftExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -14158,6 +14782,10 @@ export type UserUncheckedUpdateWithoutPromoCodesCreatedInput = {
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -14242,6 +14870,10 @@ export type UserCreateWithoutPromoRedemptionsInput = {
   draftExpiresAt?: Date | string | null
   frozenReason?: string | null
   frozenAt?: Date | string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -14328,6 +14960,10 @@ export type UserUncheckedCreateWithoutPromoRedemptionsInput = {
   frozenReason?: string | null
   frozenAt?: Date | string | null
   frozenById?: string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -14428,6 +15064,10 @@ export type UserUpdateWithoutPromoRedemptionsInput = {
   draftExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -14514,6 +15154,10 @@ export type UserUncheckedUpdateWithoutPromoRedemptionsInput = {
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -14598,6 +15242,10 @@ export type UserCreateManyFrozenByInput = {
   draftExpiresAt?: Date | string | null
   frozenReason?: string | null
   frozenAt?: Date | string | null
+  transfersFrozen?: boolean
+  transfersFrozenReason?: string | null
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: string | null
   bankName?: string | null
   accountNumber?: string | null
   paystackCustomerCode?: string | null
@@ -14649,6 +15297,10 @@ export type UserUpdateWithoutFrozenByInput = {
   draftExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -14734,6 +15386,10 @@ export type UserUncheckedUpdateWithoutFrozenByInput = {
   draftExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -14819,6 +15475,10 @@ export type UserUncheckedUpdateManyWithoutFrozenByInput = {
   draftExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   frozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frozenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  transfersFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  transfersFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  withdrawalsFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  withdrawalsFrozenReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paystackCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -15199,6 +15859,10 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   frozenReason?: boolean
   frozenAt?: boolean
   frozenById?: boolean
+  transfersFrozen?: boolean
+  transfersFrozenReason?: boolean
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: boolean
   bankName?: boolean
   accountNumber?: boolean
   paystackCustomerCode?: boolean
@@ -15287,6 +15951,10 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   frozenReason?: boolean
   frozenAt?: boolean
   frozenById?: boolean
+  transfersFrozen?: boolean
+  transfersFrozenReason?: boolean
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: boolean
   bankName?: boolean
   accountNumber?: boolean
   paystackCustomerCode?: boolean
@@ -15340,6 +16008,10 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   frozenReason?: boolean
   frozenAt?: boolean
   frozenById?: boolean
+  transfersFrozen?: boolean
+  transfersFrozenReason?: boolean
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: boolean
   bankName?: boolean
   accountNumber?: boolean
   paystackCustomerCode?: boolean
@@ -15393,6 +16065,10 @@ export type UserSelectScalar = {
   frozenReason?: boolean
   frozenAt?: boolean
   frozenById?: boolean
+  transfersFrozen?: boolean
+  transfersFrozenReason?: boolean
+  withdrawalsFrozen?: boolean
+  withdrawalsFrozenReason?: boolean
   bankName?: boolean
   accountNumber?: boolean
   paystackCustomerCode?: boolean
@@ -15428,7 +16104,7 @@ export type UserSelectScalar = {
   totalSales?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tempId" | "name" | "username" | "email" | "passwordHash" | "role" | "verificationStatus" | "emailVerified" | "rejectionReason" | "isFrozen" | "isDraft" | "draftExpiresAt" | "frozenReason" | "frozenAt" | "frozenById" | "bankName" | "accountNumber" | "paystackCustomerCode" | "withdrawalBankName" | "withdrawalBankCode" | "withdrawalAccountNumber" | "withdrawalAccountName" | "paystackRecipientCode" | "walletBalance" | "promoBalance" | "isPro" | "storePlan" | "avatarColor" | "phoneNumber" | "profilePicture" | "totalTrades" | "completedTrades" | "completionRate" | "tier" | "deliveryAddress" | "verificationDocumentName" | "verificationSubmittedAt" | "createdAt" | "updatedAt" | "storeName" | "bio" | "location" | "storeCategory" | "coverImage" | "lastSeenAt" | "rating" | "reviewsCount" | "totalSales", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tempId" | "name" | "username" | "email" | "passwordHash" | "role" | "verificationStatus" | "emailVerified" | "rejectionReason" | "isFrozen" | "isDraft" | "draftExpiresAt" | "frozenReason" | "frozenAt" | "frozenById" | "transfersFrozen" | "transfersFrozenReason" | "withdrawalsFrozen" | "withdrawalsFrozenReason" | "bankName" | "accountNumber" | "paystackCustomerCode" | "withdrawalBankName" | "withdrawalBankCode" | "withdrawalAccountNumber" | "withdrawalAccountName" | "paystackRecipientCode" | "walletBalance" | "promoBalance" | "isPro" | "storePlan" | "avatarColor" | "phoneNumber" | "profilePicture" | "totalTrades" | "completedTrades" | "completionRate" | "tier" | "deliveryAddress" | "verificationDocumentName" | "verificationSubmittedAt" | "createdAt" | "updatedAt" | "storeName" | "bio" | "location" | "storeCategory" | "coverImage" | "lastSeenAt" | "rating" | "reviewsCount" | "totalSales", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   frozenBy?: boolean | Prisma.User$frozenByArgs<ExtArgs>
   frozenUsers?: boolean | Prisma.User$frozenUsersArgs<ExtArgs>
@@ -15530,6 +16206,10 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     frozenReason: string | null
     frozenAt: Date | null
     frozenById: string | null
+    transfersFrozen: boolean
+    transfersFrozenReason: string | null
+    withdrawalsFrozen: boolean
+    withdrawalsFrozenReason: string | null
     bankName: string | null
     accountNumber: string | null
     paystackCustomerCode: string | null
@@ -16037,6 +16717,10 @@ export interface UserFieldRefs {
   readonly frozenReason: Prisma.FieldRef<"User", 'String'>
   readonly frozenAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly frozenById: Prisma.FieldRef<"User", 'String'>
+  readonly transfersFrozen: Prisma.FieldRef<"User", 'Boolean'>
+  readonly transfersFrozenReason: Prisma.FieldRef<"User", 'String'>
+  readonly withdrawalsFrozen: Prisma.FieldRef<"User", 'Boolean'>
+  readonly withdrawalsFrozenReason: Prisma.FieldRef<"User", 'String'>
   readonly bankName: Prisma.FieldRef<"User", 'String'>
   readonly accountNumber: Prisma.FieldRef<"User", 'String'>
   readonly paystackCustomerCode: Prisma.FieldRef<"User", 'String'>

@@ -18,6 +18,7 @@ import notificationsRoutes from './modules/notifications/notifications.routes';
 
 import adminRoutes from './modules/admin/admin.routes';
 import supportRoutes from './modules/support/support.routes';
+import supportDeskRoutes from './modules/supportDesk/supportDesk.routes';
 import settingsRoutes from './modules/settings/settings.routes';
 import uploadsRoutes from './modules/uploads/uploads.routes';
 import favoritesRoutes from './modules/favorites/favorites.routes';
@@ -59,6 +60,7 @@ export const createApp = (): Express => {
   app.use('/api/notifications', notificationsRoutes);
   app.use('/api/admin', adminRoutes);
   app.use('/api/support', supportRoutes);
+  app.use('/api/support-desk', supportDeskRoutes);
   app.use('/api/settings', settingsRoutes);
   app.use('/api/favorites', favoritesRoutes);
   app.use('/api/follow', followRoutes);

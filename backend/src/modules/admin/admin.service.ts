@@ -372,3 +372,18 @@ export const getSystemHealth = async () => {
 
   return { failedTransactions, pendingWithdrawals, totalTrades, activeTrades };
 };
+
+export const updateUserRole = async (userId: string, role: 'buyer' | 'seller' | 'support', adminId: string) => {
+  const user = await prisma.user.findUnique({ where: { id: userId } });
+  if (!user) throw new ApiError(404, 'User not found');
+  if (user.role === 'admin') throw new ApiError(403, 'Cannot change the role of an admin account');
+
+  const updated = await prisma.user.update({
+    where: { id: userId },
+    data: { role },
+    select: { id: true, username: true, name: true, email: true, role: true }
+  });
+
+  await createAuditLog(adminId, 'ADMIN_ROLE_CHANGE', `Changed role of @${user.username} from ${user.role} to ${role}`, userId);
+  return updated;
+};

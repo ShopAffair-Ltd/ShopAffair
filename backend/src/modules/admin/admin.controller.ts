@@ -1,7 +1,7 @@
 import type { Request, Response } from 'express';
 import { asyncHandler } from '../../utils/asyncHandler';
 import { ApiError } from '../../utils/ApiError';
-import { rejectCommunitySchema, freezeUserSchema } from './admin.validation';
+import { rejectCommunitySchema, freezeUserSchema, updateUserRoleSchema } from './admin.validation';
 import {
   listPendingCommunities,
   approveCommunity,
@@ -22,7 +22,8 @@ import {
   listAllOrders,
   listVendors,
   listProductCategories,
-  getSystemHealth
+  getSystemHealth,
+  updateUserRole
 } from './admin.service';
 
 const requireUser = (req: Request) => {
@@ -156,4 +157,12 @@ export const getCategories = asyncHandler(async (_req: Request, res: Response) =
 export const getHealth = asyncHandler(async (_req: Request, res: Response) => {
   const health = await getSystemHealth();
   res.status(200).json(health);
+});
+
+export const setUserRole = asyncHandler(async (req: Request, res: Response) => {
+  const admin = requireUser(req);
+  const userId = req.params.userId as string;
+  const { role } = updateUserRoleSchema.parse(req.body);
+  const user = await updateUserRole(userId, role, admin.id);
+  res.status(200).json({ user });
 });

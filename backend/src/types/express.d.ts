@@ -1,4 +1,4 @@
-export type AppUserRole = 'buyer' | 'seller' | 'admin';
+export type AppUserRole = 'buyer' | 'seller' | 'support' | 'admin';
 
 export interface AuthPayload {
   id: string;

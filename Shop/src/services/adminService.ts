@@ -210,3 +210,8 @@ export const fetchSystemHealth = async (): Promise<SystemHealth> => {
   const { data } = await api.get<SystemHealth>('/admin/health');
   return data;
 };
+
+export const updateUserRole = async (userId: string, role: 'buyer' | 'seller' | 'support') => {
+  const { data } = await api.patch<{ user: { id: string; username: string; role: string } }>(`/admin/users/${userId}/role`, { role });
+  return data.user;
+};

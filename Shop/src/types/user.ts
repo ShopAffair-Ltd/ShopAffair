@@ -1,4 +1,4 @@
-export type UserRole = 'buyer' | 'seller' | 'admin';
+export type UserRole = 'buyer' | 'seller' | 'support' | 'admin';
 export type VerificationStatus = 'GUEST' | 'UNVERIFIED' | 'PENDING' | 'VERIFIED' | 'REJECTED';
 
 export interface UserProfile {
@@ -7,8 +7,13 @@ export interface UserProfile {
   name: string;
   username: string;
   email: string;
-  role: 'buyer' | 'seller' | 'admin';
+  role: 'buyer' | 'seller' | 'support' | 'admin';
   verificationStatus: 'GUEST' | 'UNVERIFIED' | 'PENDING' | 'VERIFIED' | 'REJECTED';
+  isFrozen?: boolean;
+  transfersFrozen?: boolean;
+  transfersFrozenReason?: string;
+  withdrawalsFrozen?: boolean;
+  withdrawalsFrozenReason?: string;
   walletBalance: number;
   promoBalance?: number;
   isPro: boolean;

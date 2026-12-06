@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import {
   fetchFrozenUsers, freezeUser, unfreezeUser, FrozenUser,
-  fetchPendingKyc, approveKyc, rejectKyc, KycUser
+  fetchPendingKyc, approveKyc, rejectKyc, KycUser,
+  updateUserRole
 } from '../../services/adminService';
 
 export const UsersTab: React.FC = () => {
@@ -32,6 +33,22 @@ export const UsersTab: React.FC = () => {
   const [freezeReason, setFreezeReason] = useState('');
   const [freezeError, setFreezeError] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [roleTargetId, setRoleTargetId] = useState('');
+  const [roleValue, setRoleValue] = useState<'buyer' | 'seller' | 'support'>('support');
+  const [roleStatus, setRoleStatus] = useState<string | null>(null);
+
+  const handleAssignRole = async () => {
+    if (!roleTargetId.trim()) return;
+    setRoleStatus(null);
+    try {
+      const updated = await updateUserRole(roleTargetId.trim(), roleValue);
+      setRoleStatus(`Updated @${updated.username} role to ${updated.role}.`);
+      setRoleTargetId('');
+    } catch (err: unknown) {
+      const msg = (err as { response?: { data?: { message?: string } } })?.response?.data?.message || 'Failed to update role.';
+      setRoleStatus(msg);
+    }
+  };
 
   const loadFrozen = () => {
     setLoadingFrozen(true);
@@ -236,6 +253,44 @@ export const UsersTab: React.FC = () => {
               <div className="text-center py-8 text-slate-500 text-[11px]">Select a user queue item to inspect bank identity credentials.</div>
             )}
           </div>
+        </div>
+      </div>
+
+      {/* Support Agent Role Assignment (Admin-only) */}
+      <div className="bg-[#020617] p-5 rounded-2xl border border-slate-800 space-y-3">
+        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+          <h3 className="text-xs font-bold uppercase text-white">Customer Service Agent Role Assignment</h3>
+          <span className="text-[10px] text-slate-500">Grant or revoke Support Desk access</span>
+        </div>
+        {roleStatus && (
+          <div className="p-2.5 bg-purple-950/30 text-purple-300 border border-purple-900/40 rounded-lg text-[11px] font-semibold">
+            {roleStatus}
+          </div>
+        )}
+        <div className="flex flex-wrap gap-2">
+          <input
+            type="text"
+            value={roleTargetId}
+            onChange={(e) => setRoleTargetId(e.target.value)}
+            placeholder="User ID (UUID)"
+            className="flex-1 min-w-[180px] px-2.5 py-2 bg-slate-950 border border-slate-800 rounded text-xs text-white focus:outline-none focus:border-purple-500"
+          />
+          <select
+            value={roleValue}
+            onChange={(e) => setRoleValue(e.target.value as 'buyer' | 'seller' | 'support')}
+            className="px-2.5 py-2 bg-slate-950 border border-slate-800 rounded text-xs text-white focus:outline-none"
+          >
+            <option value="support">support (Customer Service)</option>
+            <option value="buyer">buyer</option>
+            <option value="seller">seller</option>
+          </select>
+          <button
+            type="button"
+            onClick={handleAssignRole}
+            className="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white font-bold text-[10px] rounded cursor-pointer"
+          >
+            Update Role
+          </button>
         </div>
       </div>
     </div>

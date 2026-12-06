@@ -297,6 +297,14 @@ export const requestWithdrawal = async (params: {
   if (!user) {
     throw new ApiError(404, 'User not found');
   }
+  if (user.withdrawalsFrozen) {
+    throw new ApiError(
+      403,
+      user.withdrawalsFrozenReason
+        ? `Your withdrawal option has been frozen: ${user.withdrawalsFrozenReason}`
+        : 'Your withdrawal option has been temporarily frozen by Customer Support.'
+    );
+  }
   if (new Prisma.Decimal(user.walletBalance).lessThan(amountNaira)) {
     throw new ApiError(402, 'Insufficient wallet balance');
   }
@@ -735,6 +743,14 @@ export const transferBetweenWallets = async (params: {
     const sender = await tx.user.findUnique({ where: { id: params.senderId } });
     if (!sender) {
       throw new ApiError(404, 'Sender account not found');
+    }
+    if (sender.transfersFrozen) {
+      throw new ApiError(
+        403,
+        sender.transfersFrozenReason
+          ? `Your transfer option has been frozen: ${sender.transfersFrozenReason}`
+          : 'Your transfer option has been temporarily frozen by Customer Support.'
+      );
     }
 
     const recipient = await tx.user.findFirst({

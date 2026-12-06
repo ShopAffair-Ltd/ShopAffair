@@ -33,7 +33,7 @@ router.post('/:id/fund', requireAuth, writeLimiter, fund);
 router.post('/:id/buy-again', requireAuth, writeLimiter, buyAgain);
 router.post('/:id/verify-pickup', requireAuth, pickupLimiter, verifyPickup);
 router.patch('/:id/status', requireAuth, writeLimiter, updateStatus);
-router.post('/:id/force-cancel', requireAuth, requireRole('admin'), forceCancel);
-router.post('/:id/force-release', requireAuth, requireRole('admin'), forceRelease);
+router.post('/:id/force-cancel', requireAuth, requireRole('admin', 'support'), forceCancel);
+router.post('/:id/force-release', requireAuth, requireRole('admin', 'support'), forceRelease);
 
 export default router;

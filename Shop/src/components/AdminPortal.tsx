@@ -28,6 +28,7 @@ import { ReportsTab } from './admin/ReportsTab';
 import { NotificationsTab } from './admin/NotificationsTab';
 import { SupportTab } from './admin/SupportTab';
 import { DisputesTab } from './admin/DisputesTab';
+import SupportDeskPortal from './SupportDeskPortal';
 import { PendingGroupsTab } from './admin/PendingGroupsTab';
 import { CMSTab } from './admin/CMSTab';
 import { ActivityLogsTab } from './admin/ActivityLogsTab';
@@ -100,6 +101,7 @@ export default function AdminPortal() {
     { name: 'Reports', icon: FileText, category: 'Intelligence' },
     { name: 'Notifications', icon: Bell, category: 'Marketing' },
     { name: 'Support', icon: LifeBuoy, category: 'Customer' },
+    { name: 'CS Control Desk', icon: AlertCircle, category: 'Customer' },
     { name: 'Disputes', icon: AlertTriangle, category: 'Finances' },
     { name: 'Pending Groups', icon: AlertTriangle, category: 'Finances' },
     { name: 'CMS', icon: Edit3, category: 'System' },
@@ -148,6 +150,8 @@ export default function AdminPortal() {
         return <ReportsTab />;
       case 'Notifications':
         return <NotificationsTab />;
+      case 'CS Control Desk':
+        return <SupportDeskPortal embedded />;
       case 'Support':
         return <SupportTab />;
       case 'Disputes':

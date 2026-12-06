@@ -9,6 +9,7 @@ datasource db {
 enum UserRole {
   buyer
   seller
+  support
   admin
   ai
 }
@@ -146,6 +147,10 @@ model User {
   frozenById                String?
   frozenBy                  User?               @relation("UserFreezer", fields: [frozenById], references: [id])
   frozenUsers               User[]              @relation("UserFreezer")
+  transfersFrozen           Boolean             @default(false)
+  transfersFrozenReason     String?
+  withdrawalsFrozen         Boolean             @default(false)
+  withdrawalsFrozenReason   String?
   bankName                  String?
   accountNumber             String?
   paystackCustomerCode      String?

@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { requireAuth, requireAdmin } from '../../middleware/auth.middleware';
-import { getPendingCommunities, approvePendingCommunity, rejectPendingCommunity, freeze, unfreeze, getFrozenUsers, unpauseTrade, getPendingKycList, approveKycUser, rejectKycUser, getAuditLogs, getDashboard, getAllProducts, removeProduct, getAllReviews, removeReview, getAllOrders, getVendors, getCategories, getHealth } from './admin.controller';
+import { getPendingCommunities, approvePendingCommunity, rejectPendingCommunity, freeze, unfreeze, getFrozenUsers, unpauseTrade, getPendingKycList, approveKycUser, rejectKycUser, getAuditLogs, getDashboard, getAllProducts, removeProduct, getAllReviews, removeReview, getAllOrders, getVendors, getCategories, getHealth, setUserRole } from './admin.controller';
 import { getAllWithdrawals, getAllTransactions } from '../payments/payments.controller';
 
 const router = Router();
@@ -14,6 +14,7 @@ router.post('/communities/:chatRoomId/reject', rejectPendingCommunity);
 router.get('/users/frozen', getFrozenUsers);
 router.post('/users/:userId/freeze', freeze);
 router.post('/users/:userId/unfreeze', unfreeze);
+router.patch('/users/:userId/role', setUserRole);
 router.post('/trades/:tradeId/resume', unpauseTrade);
 router.get('/kyc/pending', getPendingKycList);
 router.post('/kyc/:userId/approve', approveKycUser);

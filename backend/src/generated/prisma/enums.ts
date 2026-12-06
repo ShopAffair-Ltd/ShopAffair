@@ -12,6 +12,7 @@
 export const UserRole = {
   buyer: 'buyer',
   seller: 'seller',
+  support: 'support',
   admin: 'admin',
   ai: 'ai'
 } as const

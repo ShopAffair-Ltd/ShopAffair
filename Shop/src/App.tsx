@@ -30,6 +30,7 @@ import TradeHistoryView from './components/TradeHistoryView';
 import TradeView from './components/TradeView';
 import ChatView from './components/ChatView';
 import AdminPortal from './components/AdminPortal';
+import SupportDeskPortal from './components/SupportDeskPortal';
 import LandingPage from './landing/LandingPage';
 import ProfileView from './components/account/ProfileView';
 import CheckoutView from './components/CheckoutView';
@@ -563,6 +564,10 @@ export default function App() {
         <div className="min-h-screen bg-slate-50 text-slate-800 font-sans antialiased">
           <AdminPortal />
         </div>
+      ) : user?.role === 'support' ? (
+        <ErrorBoundary>
+          <SupportDeskPortal />
+        </ErrorBoundary>
       ) : (
         <ErrorBoundary>
           <Routes>
