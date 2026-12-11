@@ -42,6 +42,7 @@ import TransferModal from './components/modals/TransferModal';
 import RedeemPromoModal from './components/modals/RedeemPromoModal';
 import WalletCallback from './components/wallet/WalletCallback';
 import ErrorBoundary from './components/ErrorBoundary';
+import InstallAppPrompt from './components/InstallAppPrompt';
 
 import { UserProfile } from './types';
 import { api } from './services/api';
@@ -660,8 +661,31 @@ export default function App() {
                 </Shell>
               }
             />
+            <Route
+              path="/support-desk"
+              element={
+                <div className="min-h-screen flex items-center justify-center bg-slate-50 p-6">
+                  <div className="max-w-sm w-full bg-white rounded-2xl border border-slate-200 p-6 text-center space-y-3 shadow-sm">
+                    <h2 className="text-base font-bold text-slate-900">Customer Service Control Panel</h2>
+                    <p className="text-xs text-slate-500 leading-relaxed">
+                      {user
+                        ? `You are currently signed in as @${user.username} (${user.role}). Only accounts with the "support" or "admin" role can open the Control Panel.`
+                        : 'Please sign in with an authorized Customer Service (support) or Admin account to access the Control Panel.'}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => (user ? navigate('/market') : openLogin())}
+                      className="w-full py-2.5 bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold rounded-xl cursor-pointer"
+                    >
+                      {user ? 'Back to Market' : 'Sign In'}
+                    </button>
+                  </div>
+                </div>
+              }
+            />
             <Route path="*" element={<Navigate to="/market" replace />} />
           </Routes>
+          <InstallAppPrompt />
         </ErrorBoundary>
       )}
     </>

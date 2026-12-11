@@ -38,15 +38,43 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
   const seenIdsRef = useRef<Set<string>>(new Set());
   const initialLoadDoneRef = useRef(false);
 
+  const showDeviceNotification = useCallback((notif: EscrowNotification) => {
+    if (typeof window === 'undefined' || !('Notification' in window)) return;
+    if (Notification.permission !== 'granted') return;
+
+    const options: NotificationOptions = {
+      body: notif.message,
+      icon: '/Image/logo.png',
+      badge: '/Image/logo.png',
+      tag: notif.id,
+      data: { url: '/' }
+    };
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.ready
+        .then((reg) => reg.showNotification(notif.title, options))
+        .catch(() => {
+          try {
+            new Notification(notif.title, options);
+          } catch {}
+        });
+    } else {
+      try {
+        new Notification(notif.title, options);
+      } catch {}
+    }
+  }, []);
+
   const enqueueToast = useCallback((notif: EscrowNotification) => {
     setActiveToasts((prev) => {
       if (prev.some((t) => t.id === notif.id)) return prev;
       return [notif, ...prev].slice(0, 3);
     });
+    showDeviceNotification(notif);
     setTimeout(() => {
       setActiveToasts((prev) => prev.filter((t) => t.id !== notif.id));
     }, 4500);
-  }, []);
+  }, [showDeviceNotification]);
 
   const dismissToast = useCallback((id: string) => {
     setActiveToasts((prev) => prev.filter((t) => t.id !== id));
