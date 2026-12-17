@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { X, ShieldCheck, Loader2, Sparkles, Check, Crown, Zap, Store, RefreshCw, AlertCircle, Wallet } from 'lucide-react';
 import { StorePlanId, fetchSubscriptionStatus, SubscriptionStatus } from '../../services/paymentService';
 import { useAuth } from '../../context/AuthContext';
+import { useWallet } from '../../context/WalletContext';
 
 interface StoreUpgradeModalProps {
   isOpen: boolean;
@@ -140,6 +141,7 @@ export default function StoreUpgradeModal({
   isPro
 }: StoreUpgradeModalProps) {
   const { user } = useAuth();
+  const { openDeposit } = useWallet();
   const [selectedMonths, setSelectedMonths] = useState<number>(1);
   const [subStatus, setSubStatus] = useState<SubscriptionStatus | null>(null);
 
@@ -458,17 +460,46 @@ export default function StoreUpgradeModal({
                             ₦{formatNaira(walletDeduction)}
                           </span>
                         </div>
-                        <div className="flex justify-between text-[9px] text-slate-400 pt-0.5">
+                        <div className="flex justify-between items-center text-[9px] text-slate-400 pt-0.5">
                           <span>Your Current Wallet Balance:</span>
-                          <span className="font-medium text-slate-600">₦{formatNaira(userWallet)}</span>
+                          <div className="flex items-center gap-1.5">
+                            <span className={`font-medium ${userWallet < walletDeduction ? 'text-rose-600 font-bold' : 'text-slate-600'}`}>
+                              ₦{formatNaira(userWallet)}
+                            </span>
+                            {userWallet < walletDeduction && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  onClose();
+                                  openDeposit();
+                                }}
+                                className="px-2 py-0.5 bg-purple-100 hover:bg-purple-200 text-purple-700 font-bold rounded text-[9px] cursor-pointer transition-colors"
+                              >
+                                + Fund Wallet
+                              </button>
+                            )}
+                          </div>
                         </div>
                       </div>
                     );
                   })()}
 
                   {activateError && (
-                    <div className="p-2.5 bg-red-50 text-red-700 rounded-lg border border-red-100 text-[11px] font-sans font-semibold text-left">
-                      {activateError}
+                    <div className="p-2.5 bg-red-50 text-red-700 rounded-lg border border-red-100 text-[11px] font-sans font-semibold text-left space-y-2">
+                      <p>{activateError}</p>
+                      {activateError.toLowerCase().includes('insufficient') && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            onClose();
+                            openDeposit();
+                          }}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-purple-600 hover:bg-purple-700 text-white text-[11px] font-bold rounded-lg cursor-pointer transition-colors"
+                        >
+                          <Wallet className="w-3.5 h-3.5" />
+                          Fund Wallet Now
+                        </button>
+                      )}
                     </div>
                   )}
 
