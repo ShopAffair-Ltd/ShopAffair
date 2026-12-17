@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
-import { ArrowLeft, CheckCircle2, Share2, Copy, Image as ImageIcon, ZoomIn, X, RefreshCw, MapPin, Wallet, AlertCircle, Loader2 } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Share2, Copy, Image as ImageIcon, ZoomIn, X, RefreshCw, MapPin, Wallet, AlertCircle, Loader2, MessageCircle } from 'lucide-react';
 import ShareToGroupModal from './community/ShareToGroupModal';
 import QrShareModal from './modals/QrShareModal';
 import { TradeItem, EscrowStatus } from '../types';
@@ -10,6 +10,7 @@ import { useAuth } from '../context/AuthContext';
 import { useWallet } from '../context/WalletContext';
 import { useAuthModal } from '../context/AuthModalContext';
 import { useTrades } from '../context/TradeContext';
+import { useChat } from '../context/ChatContext';
 
 interface TradeDetailViewProps {
   trade: TradeItem;
@@ -53,6 +54,7 @@ export default function TradeDetailView({
   const { openDeposit } = useWallet();
   const { openLogin } = useAuthModal();
   const { buyAgainTrade } = useTrades();
+  const { startChatWithSeller } = useChat();
   const [actionError, setActionError] = useState<string | null>(null);
   const [isFunding, setIsFunding] = useState(false);
   const [showShareModal, setShowShareModal] = useState(false);
@@ -389,17 +391,47 @@ export default function TradeDetailView({
 
         <motion.div
           variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0 } }}
-          className="flex items-center justify-between p-3 bg-purple-50 rounded-lg border border-purple-100/50"
+          className="flex items-center justify-between p-3 bg-purple-50 rounded-lg border border-purple-100/50 gap-2"
         >
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-lg bg-purple-600 text-white font-sans font-bold text-sm flex items-center justify-center">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-9 h-9 rounded-lg bg-purple-600 text-white font-sans font-bold text-sm flex items-center justify-center shrink-0">
               {trade.creatorName.charAt(0)}
             </div>
-            <div>
-              <span className="block text-xs font-sans font-bold text-slate-800">{trade.creatorName}</span>
+            <div className="min-w-0">
+              <span className="block text-xs font-sans font-bold text-slate-800 truncate">{trade.creatorName}</span>
               <span className="text-[10px] font-sans text-purple-600">@{trade.creatorUsername} • Trader</span>
             </div>
           </div>
+          {!isSeller && (
+            <button
+              type="button"
+              onClick={() => {
+                if (!user) {
+                  openLogin();
+                  return;
+                }
+                startChatWithSeller(trade.creatorUsername, trade.creatorName);
+                navigate(`/chat/${trade.creatorUsername}`, {
+                  state: {
+                    enquiryTrade: {
+                      id: trade.id,
+                      title: trade.title,
+                      amount: trade.amount,
+                      image: trade.image,
+                      category: String(trade.category),
+                      condition: trade.condition,
+                      sellerUsername: trade.creatorUsername,
+                      sellerName: trade.creatorName
+                    }
+                  }
+                });
+              }}
+              className="px-3 py-1.5 bg-purple-600 hover:bg-purple-700 active:scale-95 text-white text-xs font-sans font-bold rounded-lg flex items-center gap-1.5 shrink-0 cursor-pointer shadow-xs transition-all"
+            >
+              <MessageCircle className="w-3.5 h-3.5" />
+              Chat
+            </button>
+          )}
         </motion.div>
 
         {trade.specs && Object.keys(trade.specs).length > 0 && (

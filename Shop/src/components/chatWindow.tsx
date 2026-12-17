@@ -3,10 +3,12 @@ import { motion, AnimatePresence } from 'motion/react';
 import { useNavigate } from 'react-router-dom';
 import {
   ArrowLeft, Phone, MoreVertical, Bot, Sparkles, Star,
-  Smile, Paperclip, Send, Store, Pin, PinOff, Trash2, Ban, Package, ChevronRight, Check, CheckCheck
+  Smile, Paperclip, Send, Store, Pin, PinOff, Trash2, Ban, Package, ChevronRight, Check, CheckCheck, X
 } from 'lucide-react';
-import { ChatRoom } from '../types';
+import { ChatRoom, TradeItem } from '../types';
 import { formatMessageTime } from './chatConstants';
+import { useTrades } from '../context/TradeContext';
+import { fetchTradeById } from '../services/TradeService';
 
 interface ChatWindowProps {
   selectedRoom: ChatRoom;
@@ -43,6 +45,7 @@ interface ChatWindowProps {
     sellerUsername?: string;
     sellerName?: string;
   } | null;
+  onDismissEnquiry?: () => void;
 }
 
 export default function ChatWindow({
@@ -70,11 +73,14 @@ export default function ChatWindow({
   isSellerChat,
   onTypingStart,
   onTypingStop,
-  enquiryTrade
+  enquiryTrade,
+  onDismissEnquiry
 }: ChatWindowProps) {
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
   const navigate = useNavigate();
+  const { getTradeById } = useTrades();
+  const [resolvedTrades, setResolvedTrades] = useState<Record<string, TradeItem | null>>({});
 
   useEffect(() => {
     if (!messageText && textareaRef.current) {
@@ -87,6 +93,39 @@ export default function ChatWindow({
       messagesEndRef.current.scrollIntoView({ behavior: 'smooth' });
     }
   }, [selectedRoom?.messages]);
+
+  useEffect(() => {
+    const missingIds = new Set<string>();
+    for (const msg of selectedRoom?.messages || []) {
+      if (msg.sharedTrade) continue;
+      const match = (msg.content || '').match(
+        /(?:https?:\/\/[^\s]+)?\/trade(?:\/|\?open=)([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i
+      );
+      const id = match?.[1];
+      if (id && !getTradeById(id) && !(id in resolvedTrades)) {
+        missingIds.add(id);
+      }
+    }
+    if (missingIds.size === 0) return;
+
+    let cancelled = false;
+    missingIds.forEach((id) => {
+      fetchTradeById(id)
+        .then((t) => {
+          if (!cancelled) {
+            setResolvedTrades((prev) => ({ ...prev, [id]: t }));
+          }
+        })
+        .catch(() => {
+          if (!cancelled) {
+            setResolvedTrades((prev) => ({ ...prev, [id]: null }));
+          }
+        });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedRoom?.messages, getTradeById, resolvedTrades]);
 
   // 100dvh alone isn't reliable on iOS Safari once the keyboard's own
   // accessory bar (autofill/next-field row) is showing - dvh can under-
@@ -534,32 +573,47 @@ export default function ChatWindow({
                   <p className="whitespace-pre-wrap break-words [overflow-wrap:anywhere]">{msg.content}</p>
                 </div>
               )}
-              {detectedTradeId && (
-                <button
-                  type="button"
-                  onClick={() => navigate(`/trade/${detectedTradeId}`)}
-                  className={`max-w-[82%] w-72 rounded-2xl border shadow-sm hover:shadow-md transition-all text-left cursor-pointer overflow-hidden p-3 ${
-                    isMe ? 'bg-purple-50 border-purple-200' : 'bg-white border-purple-200'
-                  }`}
-                >
-                  <div className="flex items-center justify-between text-[9px] font-bold text-purple-700 uppercase tracking-wide mb-1">
-                    <span>Shared Trade</span>
-                    <span className="px-1.5 py-0.5 rounded-full bg-purple-100 text-purple-700">Tap to open</span>
-                  </div>
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-9 h-9 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center shrink-0">
-                      <Package className="w-4 h-4" />
+              {detectedTradeId && (() => {
+                const resolvedTrade = getTradeById(detectedTradeId) || resolvedTrades[detectedTradeId];
+                return (
+                  <button
+                    type="button"
+                    onClick={() => navigate(`/trade/${detectedTradeId}`)}
+                    className={`max-w-[82%] w-72 rounded-2xl border shadow-sm hover:shadow-md transition-all text-left cursor-pointer overflow-hidden p-3 ${
+                      isMe ? 'bg-purple-50 border-purple-200' : 'bg-white border-purple-200'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between text-[9px] font-bold text-purple-700 uppercase tracking-wide mb-1.5">
+                      <span>Trade Card</span>
+                      <span className="px-1.5 py-0.5 rounded-full bg-purple-100 text-purple-700">
+                        {resolvedTrade?.status || 'View'}
+                      </span>
                     </div>
-                    <div className="min-w-0 flex-1">
-                      <p className="text-xs font-bold text-slate-900 truncate">
-                        Trade #{detectedTradeId.slice(0, 8).toUpperCase()}
-                      </p>
-                      <p className="text-[11px] text-purple-600 font-semibold">View trade details & escrow</p>
+                    <div className="flex items-center gap-3">
+                      <div className="w-11 h-11 rounded-xl bg-slate-50 border border-slate-100 overflow-hidden shrink-0 flex items-center justify-center">
+                        {resolvedTrade?.image ? (
+                          <img src={resolvedTrade.image} alt={resolvedTrade.title} className="w-full h-full object-cover" />
+                        ) : (
+                          <Package className="w-5 h-5 text-purple-500" />
+                        )}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-xs font-bold text-slate-900 truncate">
+                          {resolvedTrade?.title || `Trade #${detectedTradeId.slice(0, 8).toUpperCase()}`}
+                        </p>
+                        {resolvedTrade ? (
+                          <p className="text-sm font-black text-purple-600 mt-0.5">
+                            ₦{Number(resolvedTrade.amount || 0).toLocaleString()}
+                          </p>
+                        ) : (
+                          <p className="text-[11px] text-purple-600 font-semibold mt-0.5">Loading trade...</p>
+                        )}
+                      </div>
+                      <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
                     </div>
-                    <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
-                  </div>
-                </button>
-              )}
+                  </button>
+                );
+              })()}
               {time && (
                 <div className={`flex items-center gap-1 mt-2 px-1 ${isAI ? 'text-purple-400' : 'text-slate-400'
                   }`}>
@@ -582,33 +636,45 @@ export default function ChatWindow({
       {/* Quoted Listing Preview above input when starting an inquiry (like WhatsApp reply quote) */}
       {enquiryTrade && (
         <div className="shrink-0 px-3 pt-2 bg-white border-t border-slate-100">
-          <div className="flex items-center justify-between gap-2.5 bg-purple-50/60 border-l-4 border-purple-600 rounded-r-xl px-3 py-2">
-            <div className="flex items-center gap-2 min-w-0">
+          <div className="flex items-center justify-between gap-2 bg-purple-50/60 border-l-4 border-purple-600 rounded-r-xl px-3 py-2">
+            <div className="flex items-center gap-2 min-w-0 flex-1">
               {enquiryTrade.image ? (
-                <img src={enquiryTrade.image} alt={enquiryTrade.title} className="w-8 h-8 rounded-lg object-cover shrink-0" />
+                <img src={enquiryTrade.image} alt={enquiryTrade.title} className="w-9 h-9 rounded-lg object-cover shrink-0" />
               ) : (
-                <Package className="w-4 h-4 text-purple-600 shrink-0" />
+                <Package className="w-5 h-5 text-purple-600 shrink-0" />
               )}
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1">
                 <p className="text-[11px] font-bold text-slate-900 truncate">{enquiryTrade.title}</p>
-                <p className="text-[10px] font-extrabold text-purple-700">
+                <p className="text-[11px] font-extrabold text-purple-700">
                   ₦{Number(enquiryTrade.amount || 0).toLocaleString()}
                 </p>
               </div>
             </div>
-            {selectedRoom.messages.length === 0 && (
-              <button
-                type="button"
-                onClick={() =>
-                  setMessageText(
-                    `Hi @${selectedRoom.participantUsername}, I'm interested in "${enquiryTrade.title}" (₦${Number(enquiryTrade.amount || 0).toLocaleString()}). What's your best price?`
-                  )
-                }
-                className="text-[10px] font-bold text-purple-700 bg-white px-2.5 py-1 rounded-lg border border-purple-200 hover:bg-purple-50 shrink-0 cursor-pointer"
-              >
-                Ask price
-              </button>
-            )}
+            <div className="flex items-center gap-1.5 shrink-0">
+              {selectedRoom.messages.length === 0 && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setMessageText(
+                      `Hi @${selectedRoom.participantUsername}, I'm interested in "${enquiryTrade.title}" (₦${Number(enquiryTrade.amount || 0).toLocaleString()}). What's your best price?`
+                    )
+                  }
+                  className="text-[10px] font-bold text-purple-700 bg-white px-2.5 py-1 rounded-lg border border-purple-200 hover:bg-purple-50 cursor-pointer"
+                >
+                  Ask price
+                </button>
+              )}
+              {onDismissEnquiry && (
+                <button
+                  type="button"
+                  onClick={onDismissEnquiry}
+                  aria-label="Remove trade highlight"
+                  className="p-1 text-slate-400 hover:text-slate-600 hover:bg-white rounded-full transition-colors cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
           </div>
         </div>
       )}

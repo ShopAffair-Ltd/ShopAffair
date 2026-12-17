@@ -21,7 +21,12 @@ export default function ChatView({ onChatSelect, onChatPartnerName }: ChatViewPr
   const { chatRooms, sendMessage, markAsRead, sendError, clearSendError, loadFullChatHistory, togglePinChat, clearChatRoom, blockChatUser } = useChat();
   const navigate = useNavigate();
   const location = useLocation();
-  const enquiryTrade = (location.state as { enquiryTrade?: any } | null)?.enquiryTrade;
+  const routeEnquiryTrade = (location.state as { enquiryTrade?: any } | null)?.enquiryTrade;
+  const [activeEnquiryTrade, setActiveEnquiryTrade] = useState<any>(routeEnquiryTrade ?? null);
+
+  useEffect(() => {
+    setActiveEnquiryTrade(routeEnquiryTrade ?? null);
+  }, [routeEnquiryTrade]);
 
   const { roomUsername } = useParams<{ roomUsername?: string }>();
   const activeProfile = user;
@@ -119,8 +124,8 @@ export default function ChatView({ onChatSelect, onChatPartnerName }: ChatViewPr
     );
     if (tradeUrlMatch?.[1]) {
       tradeIdToShare = tradeUrlMatch[1];
-    } else if (enquiryTrade?.id) {
-      const cleanId = String(enquiryTrade.id).replace(/^trade:/, '');
+    } else if (activeEnquiryTrade?.id) {
+      const cleanId = String(activeEnquiryTrade.id).replace(/^trade:/, '');
       if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(cleanId)) {
         tradeIdToShare = cleanId;
       }
@@ -128,6 +133,9 @@ export default function ChatView({ onChatSelect, onChatPartnerName }: ChatViewPr
 
     sendMessage(selectedRoom.id, trimmed, { sharedTradeId: tradeIdToShare });
     setMessageText('');
+    if (activeEnquiryTrade) {
+      setActiveEnquiryTrade(null);
+    }
   };
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -338,7 +346,8 @@ export default function ChatView({ onChatSelect, onChatPartnerName }: ChatViewPr
             isSellerChat={isSellerChat}
             onTypingStart={handleTypingStart}
             onTypingStop={handleTypingStop}
-            enquiryTrade={enquiryTrade}
+            enquiryTrade={activeEnquiryTrade}
+            onDismissEnquiry={() => setActiveEnquiryTrade(null)}
           />
         </>
       )}
