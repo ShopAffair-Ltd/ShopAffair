@@ -75,7 +75,15 @@ export default function TradeListView({
     setShowCreateGroup(true);
   };
 
-  const filteredTrades = trades.filter((t) => {
+  const myTrades = user
+    ? trades.filter(
+        (t) =>
+          t.creatorUsername?.toLowerCase() === user.username.toLowerCase() ||
+          t.buyerUsername?.toLowerCase() === user.username.toLowerCase()
+      )
+    : [];
+
+  const filteredTrades = myTrades.filter((t) => {
     if (t.status === EscrowStatus.REFUNDED && !t.buyerUsername) return false;
     const matchesSearch =
       t.title.toLowerCase().includes(searchQuery.toLowerCase()) ||

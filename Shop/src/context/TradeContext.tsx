@@ -38,15 +38,27 @@ export function TradeProvider({ children }: { children: React.ReactNode }) {
     setLoading(true);
     setError(null);
     try {
-      const result = await tradeService.fetchTrades({ limit: 50 });
-      setTrades(result.items);
+      const [publicResult, mineResult] = await Promise.all([
+        tradeService.fetchTrades({ limit: 50 }),
+        user?.id
+          ? tradeService.fetchTrades({ mine: true, limit: 50 }).catch(() => ({ items: [] }))
+          : Promise.resolve({ items: [] })
+      ]);
+      const seen = new Set<string>();
+      const merged: TradeItem[] = [];
+      for (const t of [...mineResult.items, ...publicResult.items]) {
+        if (seen.has(t.id)) continue;
+        seen.add(t.id);
+        merged.push(t);
+      }
+      setTrades(merged);
     } catch (e) {
       console.error(e);
       setError('Failed to load trades');
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [user?.id]);
 
   useEffect(() => {
     refreshTrades();

@@ -67,7 +67,12 @@ export default function HomeView() {
   if (!user) return null;
 
   const trendingProducts = products.filter((p) => p.visibility === 'MARKET').slice(0, 6);
-  const recentTrades = trades.slice(0, 6);
+  const myTrades = trades.filter(
+    (t) =>
+      t.creatorUsername?.toLowerCase() === user.username.toLowerCase() ||
+      t.buyerUsername?.toLowerCase() === user.username.toLowerCase()
+  );
+  const recentTrades = myTrades.slice(0, 6);
   const isSeller = user.role === 'seller';
 
   const pendingIn = trades
