@@ -25,33 +25,40 @@ type StartDraftInput = z.infer<typeof startDraftSchema>;
 type UpdateDraftInput = z.infer<typeof updateDraftSchema>;
 
 export const startRegistrationDraft = async (input: StartDraftInput) => {
-  const existing = await prisma.user.findFirst({
-    where: {
-      isDraft: false,
-      email: input.email.toLowerCase()
-    }
+  const normalizedEmail = input.email.toLowerCase();
+  const existing = await prisma.user.findUnique({
+    where: { email: normalizedEmail }
   });
 
-  if (existing) {
-    throw new ApiError(409, 'An account with that email already exists');
+  if (existing && !existing.isDraft) {
+    throw new ApiError(409, 'An account with that email already exists. Please sign in instead.');
   }
 
   const passwordHash = await bcrypt.hash(input.password, 12);
 
-  const user = await prisma.user.create({
-    data: {
-      tempId: generateTempId(),
-      name: '',
-      username: `pending_${generateTempId().toLowerCase()}`,
-      email: input.email.toLowerCase(),
-      passwordHash,
-      role: 'buyer',
-      verificationStatus: 'UNVERIFIED',
-      avatarColor: 'bg-purple-600',
-      isDraft: true,
-      draftExpiresAt: new Date(Date.now() + DRAFT_TTL_MS)
-    }
-  });
+  const user = existing
+    ? await prisma.user.update({
+        where: { id: existing.id },
+        data: {
+          passwordHash,
+          emailVerified: false,
+          draftExpiresAt: new Date(Date.now() + DRAFT_TTL_MS)
+        }
+      })
+    : await prisma.user.create({
+        data: {
+          tempId: generateTempId(),
+          name: '',
+          username: `pending_${generateTempId().toLowerCase()}`,
+          email: normalizedEmail,
+          passwordHash,
+          role: 'buyer',
+          verificationStatus: 'UNVERIFIED',
+          avatarColor: 'bg-purple-600',
+          isDraft: true,
+          draftExpiresAt: new Date(Date.now() + DRAFT_TTL_MS)
+        }
+      });
 
   await issueOtp(user.email, 'SIGNUP_VERIFICATION');
 
