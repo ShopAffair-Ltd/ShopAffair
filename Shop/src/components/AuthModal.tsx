@@ -59,6 +59,7 @@ export default function AuthModal({ onForgotPassword, onAuthenticated }: AuthMod
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [unregisteredEmail, setUnregisteredEmail] = useState(false);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -72,6 +73,7 @@ export default function AuthModal({ onForgotPassword, onAuthenticated }: AuthMod
   useEffect(() => {
     if (isOpen) {
       setErrorMessage(null);
+      setUnregisteredEmail(false);
       setIsSubmitting(false);
     }
   }, [isOpen, mode]);
@@ -86,6 +88,7 @@ export default function AuthModal({ onForgotPassword, onAuthenticated }: AuthMod
 
     setIsSubmitting(true);
     setErrorMessage(null);
+    setUnregisteredEmail(false);
 
     try {
       const profile = await loginUser({ email, password });
@@ -93,6 +96,10 @@ export default function AuthModal({ onForgotPassword, onAuthenticated }: AuthMod
       onClose();
       onAuthenticated?.();
     } catch (error) {
+      const status = (error as { response?: { status?: number } })?.response?.status;
+      if (status === 404) {
+        setUnregisteredEmail(true);
+      }
       setErrorMessage(getApiErrorMessage(error));
     } finally {
       setIsSubmitting(false);
@@ -269,8 +276,21 @@ export default function AuthModal({ onForgotPassword, onAuthenticated }: AuthMod
                   </div>
 
                   {errorMessage && (
-                    <div className="p-3 bg-red-50 text-red-700 text-xs font-sans font-semibold rounded-xl border border-red-100">
-                      {errorMessage}
+                    <div className="p-3 bg-red-50 text-red-700 text-xs font-sans font-semibold rounded-xl border border-red-100 space-y-2">
+                      <p>{errorMessage}</p>
+                      {unregisteredEmail && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setErrorMessage(null);
+                            setUnregisteredEmail(false);
+                            setMode('register');
+                          }}
+                          className="inline-block px-3 py-1.5 bg-purple-600 hover:bg-purple-700 text-white text-[11px] font-bold rounded-lg transition-colors cursor-pointer"
+                        >
+                          Create an account with this email
+                        </button>
+                      )}
                     </div>
                   )}
 
@@ -350,8 +370,21 @@ export default function AuthModal({ onForgotPassword, onAuthenticated }: AuthMod
                   </div>
 
                   {errorMessage && (
-                    <div className="p-3 bg-red-50 text-red-700 text-xs font-sans font-semibold rounded-xl border border-red-100">
-                      {errorMessage}
+                    <div className="p-3 bg-red-50 text-red-700 text-xs font-sans font-semibold rounded-xl border border-red-100 space-y-2">
+                      <p>{errorMessage}</p>
+                      {unregisteredEmail && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setErrorMessage(null);
+                            setUnregisteredEmail(false);
+                            setMode('register');
+                          }}
+                          className="inline-block px-3 py-1.5 bg-purple-600 hover:bg-purple-700 text-white text-[11px] font-bold rounded-lg transition-colors cursor-pointer"
+                        >
+                          Create an account with this email
+                        </button>
+                      )}
                     </div>
                   )}
 
@@ -425,8 +458,21 @@ export default function AuthModal({ onForgotPassword, onAuthenticated }: AuthMod
                   </div>
 
                   {errorMessage && (
-                    <div className="p-3 bg-red-50 text-red-700 text-xs font-sans font-semibold rounded-xl border border-red-100">
-                      {errorMessage}
+                    <div className="p-3 bg-red-50 text-red-700 text-xs font-sans font-semibold rounded-xl border border-red-100 space-y-2">
+                      <p>{errorMessage}</p>
+                      {unregisteredEmail && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setErrorMessage(null);
+                            setUnregisteredEmail(false);
+                            setMode('register');
+                          }}
+                          className="inline-block px-3 py-1.5 bg-purple-600 hover:bg-purple-700 text-white text-[11px] font-bold rounded-lg transition-colors cursor-pointer"
+                        >
+                          Create an account with this email
+                        </button>
+                      )}
                     </div>
                   )}
 
@@ -477,8 +523,21 @@ export default function AuthModal({ onForgotPassword, onAuthenticated }: AuthMod
                   </div>
 
                   {errorMessage && (
-                    <div className="p-3 bg-red-50 text-red-700 text-xs font-sans font-semibold rounded-xl border border-red-100">
-                      {errorMessage}
+                    <div className="p-3 bg-red-50 text-red-700 text-xs font-sans font-semibold rounded-xl border border-red-100 space-y-2">
+                      <p>{errorMessage}</p>
+                      {unregisteredEmail && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setErrorMessage(null);
+                            setUnregisteredEmail(false);
+                            setMode('register');
+                          }}
+                          className="inline-block px-3 py-1.5 bg-purple-600 hover:bg-purple-700 text-white text-[11px] font-bold rounded-lg transition-colors cursor-pointer"
+                        >
+                          Create an account with this email
+                        </button>
+                      )}
                     </div>
                   )}
 
@@ -637,8 +696,21 @@ export default function AuthModal({ onForgotPassword, onAuthenticated }: AuthMod
                   </div>
 
                   {errorMessage && (
-                    <div className="p-3 bg-red-50 text-red-700 text-xs font-sans font-semibold rounded-xl border border-red-100">
-                      {errorMessage}
+                    <div className="p-3 bg-red-50 text-red-700 text-xs font-sans font-semibold rounded-xl border border-red-100 space-y-2">
+                      <p>{errorMessage}</p>
+                      {unregisteredEmail && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setErrorMessage(null);
+                            setUnregisteredEmail(false);
+                            setMode('register');
+                          }}
+                          className="inline-block px-3 py-1.5 bg-purple-600 hover:bg-purple-700 text-white text-[11px] font-bold rounded-lg transition-colors cursor-pointer"
+                        >
+                          Create an account with this email
+                        </button>
+                      )}
                     </div>
                   )}
 

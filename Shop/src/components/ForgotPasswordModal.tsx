@@ -9,15 +9,17 @@ interface ForgotPasswordModalProps {
   isOpen: boolean;
   onClose: () => void;
   onBackToLogin: () => void;
+  onCreateAccount?: () => void;
 }
 
-export default function ForgotPasswordModal({ isOpen, onClose, onBackToLogin }: ForgotPasswordModalProps) {
+export default function ForgotPasswordModal({ isOpen, onClose, onBackToLogin, onCreateAccount }: ForgotPasswordModalProps) {
   const [step, setStep] = useState<Step>('email');
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [unregisteredEmail, setUnregisteredEmail] = useState(false);
 
   const resetLocalState = () => {
     setStep('email');
@@ -25,6 +27,7 @@ export default function ForgotPasswordModal({ isOpen, onClose, onBackToLogin }: 
     setCode('');
     setNewPassword('');
     setErrorMessage(null);
+    setUnregisteredEmail(false);
     setIsSubmitting(false);
   };
 
@@ -44,11 +47,16 @@ export default function ForgotPasswordModal({ isOpen, onClose, onBackToLogin }: 
 
     setIsSubmitting(true);
     setErrorMessage(null);
+    setUnregisteredEmail(false);
 
     try {
       await requestPasswordReset(email);
       setStep('reset');
     } catch (error) {
+      const status = (error as { response?: { status?: number } })?.response?.status;
+      if (status === 404) {
+        setUnregisteredEmail(true);
+      }
       setErrorMessage(getApiErrorMessage(error));
     } finally {
       setIsSubmitting(false);
@@ -124,8 +132,20 @@ export default function ForgotPasswordModal({ isOpen, onClose, onBackToLogin }: 
                   </div>
 
                   {errorMessage && (
-                    <div className="p-3 bg-red-50 text-red-700 text-xs font-sans font-semibold rounded-xl border border-red-100">
-                      {errorMessage}
+                    <div className="p-3 bg-red-50 text-red-700 text-xs font-sans font-semibold rounded-xl border border-red-100 space-y-2">
+                      <p>{errorMessage}</p>
+                      {unregisteredEmail && onCreateAccount && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            resetLocalState();
+                            onCreateAccount();
+                          }}
+                          className="inline-block px-3 py-1.5 bg-purple-600 hover:bg-purple-700 text-white text-[11px] font-bold rounded-lg transition-colors cursor-pointer"
+                        >
+                          Create an account
+                        </button>
+                      )}
                     </div>
                   )}
 
@@ -174,8 +194,20 @@ export default function ForgotPasswordModal({ isOpen, onClose, onBackToLogin }: 
                   </div>
 
                   {errorMessage && (
-                    <div className="p-3 bg-red-50 text-red-700 text-xs font-sans font-semibold rounded-xl border border-red-100">
-                      {errorMessage}
+                    <div className="p-3 bg-red-50 text-red-700 text-xs font-sans font-semibold rounded-xl border border-red-100 space-y-2">
+                      <p>{errorMessage}</p>
+                      {unregisteredEmail && onCreateAccount && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            resetLocalState();
+                            onCreateAccount();
+                          }}
+                          className="inline-block px-3 py-1.5 bg-purple-600 hover:bg-purple-700 text-white text-[11px] font-bold rounded-lg transition-colors cursor-pointer"
+                        >
+                          Create an account
+                        </button>
+                      )}
                     </div>
                   )}
 

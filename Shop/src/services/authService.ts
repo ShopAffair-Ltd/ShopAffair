@@ -152,8 +152,14 @@ export const logoutUser = () => {
 
 export const getApiErrorMessage = (error: unknown): string => {
   if (typeof error === 'object' && error !== null && 'response' in error) {
-    const response = (error as { response?: { data?: { message?: string } } }).response;
+    const response = (error as { response?: { status?: number; data?: { message?: string } } }).response;
     if (response?.data?.message) return response.data.message;
+    if (response?.status && response.status >= 500) {
+      return 'Server is temporarily unavailable or restarting. Please try again in a few seconds.';
+    }
+  }
+  if (typeof error === 'object' && error !== null && 'request' in error) {
+    return 'Unable to reach the server. Please check your connection or try again in a moment.';
   }
   return 'Something went wrong. Please try again.';
 };

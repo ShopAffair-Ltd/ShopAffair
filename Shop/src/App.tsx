@@ -546,6 +546,10 @@ export default function App() {
           setShowForgotPassword(false);
           openLogin();
         }}
+        onCreateAccount={() => {
+          setShowForgotPassword(false);
+          openRegister();
+        }}
       />
 
       {showLanding ? (

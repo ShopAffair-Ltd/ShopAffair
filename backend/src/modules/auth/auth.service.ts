@@ -227,14 +227,14 @@ export const cleanupExpiredDrafts = async () => {
 export const loginUser = async (input: LoginInput) => {
   const user = await prisma.user.findUnique({ where: { email: input.email.toLowerCase() } });
 
-  if (!user) {
-    throw new ApiError(401, 'Invalid email or password');
+  if (!user || user.isDraft) {
+    throw new ApiError(404, 'No account found with this email. Please create an account.');
   }
 
   const passwordMatches = await bcrypt.compare(input.password, user.passwordHash);
 
   if (!passwordMatches) {
-    throw new ApiError(401, 'Invalid email or password');
+    throw new ApiError(401, 'Incorrect password. Please try again or reset your password.');
   }
 
   if (user.isFrozen) {
@@ -257,13 +257,12 @@ export const getUserById = async (userId: string) => {
 
 export const requestPasswordReset = async (email: string) => {
   const user = await prisma.user.findUnique({ where: { email: email.toLowerCase() } });
-  console.log('LOOKUP RESULT:', user ? { found: true, isDraft: user.isDraft, email: user.email } : { found: false });
 
-  if (user && !user.isDraft) {
-    console.log('CALLING issueOtp NOW');
-    await issueOtp(user.email, 'PASSWORD_RESET');
-    console.log('issueOtp RETURNED SUCCESSFULLY');
+  if (!user || user.isDraft) {
+    throw new ApiError(404, 'No account found with this email. Please create an account.');
   }
+
+  await issueOtp(user.email, 'PASSWORD_RESET');
 };
 
 export const resetPassword = async (email: string, code: string, newPassword: string) => {
