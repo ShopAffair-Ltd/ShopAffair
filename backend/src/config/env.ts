@@ -15,6 +15,7 @@ interface EnvConfig {
   CLOUDINARY_API_KEY: string;
   CLOUDINARY_API_SECRET: string;
   RESEND_API_KEY: string;
+  RESEND_FROM_EMAIL: string;
 }
 
 const requireEnv = (key: string): string => {
@@ -39,5 +40,6 @@ export const env: EnvConfig = {
   CLOUDINARY_CLOUD_NAME: requireEnv('CLOUDINARY_CLOUD_NAME'),
   CLOUDINARY_API_KEY: requireEnv('CLOUDINARY_API_KEY'),
   CLOUDINARY_API_SECRET: requireEnv('CLOUDINARY_API_SECRET'),
-  RESEND_API_KEY: requireEnv('RESEND_API_KEY')
+  RESEND_API_KEY: requireEnv('RESEND_API_KEY'),
+  RESEND_FROM_EMAIL: process.env.RESEND_FROM_EMAIL?.trim() || 'ShopAffair <no-reply@carezestservice.com>'
 };

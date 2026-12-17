@@ -5,7 +5,7 @@ import { ApiError } from '../../utils/ApiError';
 const resendKey = env.RESEND_API_KEY?.trim();
 const resend = new Resend(resendKey);
 console.log('RESEND KEY LOADED:', resendKey ? `yes, starts with ${resendKey.slice(0, 6)}` : 'MISSING');
-const FROM_EMAIL = 'ShopFair <no-reply@shopaffair.shop>';
+const FROM_EMAIL = env.RESEND_FROM_EMAIL;
 
 export const sendOtpEmail = async (params: {
   to: string;
