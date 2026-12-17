@@ -353,65 +353,48 @@ export default function ChatWindow({
         </div>
       </div>
 
-      {/* Featured / Active Trade or Inquiry Preview Card */}
+      {/* Active Paid Escrow Trade Banner — only shown while a trade is actively paid/in-progress */}
       {(() => {
-        const featuredTrade = enquiryTrade || (selectedRoom.activeTrade && !['COMPLETED', 'REFUNDED'].includes(selectedRoom.activeTrade.status) ? selectedRoom.activeTrade : null);
-        if (!featuredTrade) return null;
-
-        const tradeStatus = 'status' in featuredTrade ? (featuredTrade as { status?: string }).status : 'Negotiation';
-        const tradeCategory = 'category' in featuredTrade ? (featuredTrade as { category?: string }).category : undefined;
-        const tradeCondition = 'condition' in featuredTrade ? (featuredTrade as { condition?: string }).condition : undefined;
+        const activeTrade =
+          selectedRoom.activeTrade && ['FUNDED', 'DISPUTED'].includes(selectedRoom.activeTrade.status)
+            ? selectedRoom.activeTrade
+            : null;
+        if (!activeTrade) return null;
 
         return (
           <div className="bg-gradient-to-r from-amber-50/90 via-orange-50/70 to-amber-50/90 border-b border-amber-200/70 px-4 py-2.5 shadow-2xs">
             <div className="flex items-center justify-between text-[10px] font-sans font-bold text-amber-900 uppercase tracking-wide mb-1.5">
               <span className="flex items-center gap-1 font-mono">
                 <Package className="w-3 h-3 text-amber-600" />
-                Listing #{String(featuredTrade.id || '').replace(/^trade:/, '').slice(0, 8).toUpperCase()}
+                Active Trade #{String(activeTrade.id || '').replace(/^trade:/, '').slice(0, 8).toUpperCase()}
               </span>
               <span className="px-2 py-0.5 rounded-full bg-amber-200/80 text-amber-900 font-extrabold text-[9px] tracking-normal">
-                {enquiryTrade ? 'Inquiry · Negotiation' : `Active Trade · ${tradeStatus || 'Escrow'}`}
+                Escrow · {activeTrade.status}
               </span>
             </div>
 
             <div className="flex items-center justify-between gap-3 bg-white p-2.5 rounded-xl border border-amber-200/60 shadow-xs">
               <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                <div className="w-12 h-12 rounded-lg bg-slate-50 border border-slate-100 overflow-hidden shrink-0 flex items-center justify-center">
-                  {featuredTrade.image ? (
-                    <img src={featuredTrade.image} alt={featuredTrade.title} className="w-full h-full object-cover" />
+                <div className="w-11 h-11 rounded-lg bg-slate-50 border border-slate-100 overflow-hidden shrink-0 flex items-center justify-center">
+                  {activeTrade.image ? (
+                    <img src={activeTrade.image} alt={activeTrade.title} className="w-full h-full object-cover" />
                   ) : (
                     <Package className="w-5 h-5 text-amber-500" />
                   )}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs font-sans font-bold text-slate-900 truncate">{featuredTrade.title}</p>
-                  <div className="flex items-center gap-2 mt-0.5">
-                    <span className="text-xs font-sans font-black text-purple-700">
-                      ₦{Number(featuredTrade.amount || 0).toLocaleString()}
-                    </span>
-                    {tradeCategory && (
-                      <span className="text-[9px] font-medium text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded">
-                        {tradeCategory}
-                      </span>
-                    )}
-                    {tradeCondition && (
-                      <span className="text-[9px] font-medium text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded">
-                        {tradeCondition}
-                      </span>
-                    )}
-                  </div>
+                  <p className="text-xs font-sans font-bold text-slate-900 truncate">{activeTrade.title}</p>
+                  <span className="text-xs font-sans font-black text-purple-700">
+                    ₦{Number(activeTrade.amount || 0).toLocaleString()}
+                  </span>
                 </div>
               </div>
 
               <button
                 type="button"
                 onClick={() => {
-                  const rawId = String(featuredTrade.id || '');
-                  if (rawId.startsWith('trade:') || !rawId.includes('-')) {
-                    navigate(`/trade?open=${rawId.replace(/^trade:/, '')}`);
-                  } else {
-                    navigate(`/market?product=${encodeURIComponent(rawId)}`);
-                  }
+                  const rawId = String(activeTrade.id || '').replace(/^trade:/, '');
+                  navigate(`/trade/${rawId}`);
                 }}
                 className="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-700 active:scale-95 text-white text-[11px] font-bold shadow-xs transition-all shrink-0 cursor-pointer flex items-center gap-1"
               >
@@ -419,24 +402,6 @@ export default function ChatWindow({
                 <ChevronRight className="w-3.5 h-3.5" />
               </button>
             </div>
-
-            {enquiryTrade && selectedRoom.messages.length === 0 && (
-              <div className="mt-2 flex items-center justify-between gap-2 pt-1 border-t border-amber-200/50">
-                <span className="text-[11px] font-medium text-amber-900">
-                  Enquiring about this item?
-                </span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const inquiryTemplate = `Hi @${selectedRoom.participantUsername}, I'm interested in "${featuredTrade.title}" (₦${Number(featuredTrade.amount || 0).toLocaleString()}). What's your best price?`;
-                    setMessageText(inquiryTemplate);
-                  }}
-                  className="text-[11px] font-bold text-purple-700 hover:text-purple-900 underline cursor-pointer"
-                >
-                  Use inquiry message
-                </button>
-              </div>
-            )}
           </div>
         );
       })()}
@@ -483,41 +448,46 @@ export default function ChatWindow({
 
           if (msg.sharedTrade) {
             const trade = msg.sharedTrade;
-            const hasCustomText = msg.content && !msg.content.startsWith('Shared a trade:');
+            const trimmedContent = (msg.content || '').trim();
+            const isOnlyTradeLink =
+              !trimmedContent ||
+              trimmedContent.startsWith('Shared a trade:') ||
+              /^(?:https?:\/\/[^\s]+)?\/trade(?:\/|\?open=)[0-9a-f-]{36}\/?$/i.test(trimmedContent);
             return (
               <div key={msg.id} className={`flex flex-col ${isMe ? 'items-end' : 'items-start'} gap-1.5`}>
-                {hasCustomText && (
+                {!isOnlyTradeLink && (
                   <div
-                    className={`max-w-[82%] rounded-[26px] px-5 py-3 text-[14px] leading-relaxed font-sans ${
+                    className={`max-w-[82%] overflow-hidden rounded-[22px] px-4 py-2.5 text-[14px] leading-relaxed font-sans ${
                       isMe ? 'bg-purple-600 text-white rounded-br-lg' : 'bg-white text-slate-800 rounded-bl-lg'
                     }`}
                   >
-                    <p className="whitespace-pre-wrap">{msg.content}</p>
+                    <p className="whitespace-pre-wrap break-words [overflow-wrap:anywhere]">{msg.content}</p>
                   </div>
                 )}
                 <button
+                  type="button"
                   onClick={() => {
-                    const rawId = String(trade.id || '');
-                    if (rawId.startsWith('trade:') || !rawId.includes('-')) {
-                      navigate(`/trade?open=${rawId.replace(/^trade:/, '')}`);
-                    } else {
-                      navigate(`/trade?open=${rawId}`);
-                    }
+                    const rawId = String(trade.id || '').replace(/^trade:/, '');
+                    navigate(`/trade/${rawId}`);
                   }}
-                  className="max-w-[82%] w-76 bg-white border border-amber-200/80 rounded-2xl shadow-sm hover:shadow-md transition-all text-left cursor-pointer overflow-hidden p-3"
+                  className={`max-w-[82%] w-72 rounded-2xl border shadow-sm hover:shadow-md transition-all text-left cursor-pointer overflow-hidden p-3 ${
+                    isMe
+                      ? 'bg-purple-50 border-purple-200'
+                      : 'bg-white border-amber-200/80'
+                  }`}
                 >
-                  <div className="flex items-center justify-between text-[9px] font-bold text-amber-800 uppercase tracking-wide mb-1.5">
-                    <span>Trade Item</span>
-                    <span className="px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800">
+                  <div className="flex items-center justify-between text-[9px] font-bold text-purple-800 uppercase tracking-wide mb-1.5">
+                    <span>Trade Card</span>
+                    <span className="px-1.5 py-0.5 rounded-full bg-purple-100 text-purple-800">
                       {trade.status || 'Active'}
                     </span>
                   </div>
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 overflow-hidden shrink-0 flex items-center justify-center">
+                    <div className="w-11 h-11 rounded-xl bg-slate-50 border border-slate-100 overflow-hidden shrink-0 flex items-center justify-center">
                       {trade.image ? (
                         <img src={trade.image} alt={trade.title} className="w-full h-full object-cover" />
                       ) : (
-                        <Package className="w-5 h-5 text-amber-500" />
+                        <Package className="w-5 h-5 text-purple-500" />
                       )}
                     </div>
                     <div className="min-w-0 flex-1">
@@ -536,24 +506,60 @@ export default function ChatWindow({
             );
           }
 
+          const detectedTradeLinkMatch = (msg.content || '').match(
+            /(?:https?:\/\/[^\s]+)?\/trade(?:\/|\?open=)([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i
+          );
+          const detectedTradeId = detectedTradeLinkMatch?.[1];
+          const isPureDetectedTradeUrl =
+            Boolean(detectedTradeId) &&
+            /^(?:https?:\/\/[^\s]+)?\/trade(?:\/|\?open=)[0-9a-f-]{36}\/?$/i.test((msg.content || '').trim());
+
           return (
-            <div key={msg.id} className={`flex flex-col ${isMe ? 'items-end' : 'items-start'}`}>
-              <div
-                className={`max-w-[82%] rounded-[26px] px-5 py-4 text-[15px] leading-relaxed font-sans ${isMe
-                  ? 'bg-purple-600 text-white rounded-br-lg'
-                  : isAI
-                    ? 'bg-gradient-to-r from-purple-100 to-purple-50 text-purple-800 rounded-bl-lg border border-purple-200'
-                    : 'bg-white text-slate-800 rounded-bl-lg'
+            <div key={msg.id} className={`flex flex-col ${isMe ? 'items-end' : 'items-start'} gap-1.5`}>
+              {!isPureDetectedTradeUrl && (
+                <div
+                  className={`max-w-[82%] overflow-hidden rounded-[26px] px-5 py-3.5 text-[15px] leading-relaxed font-sans ${isMe
+                    ? 'bg-purple-600 text-white rounded-br-lg'
+                    : isAI
+                      ? 'bg-gradient-to-r from-purple-100 to-purple-50 text-purple-800 rounded-bl-lg border border-purple-200'
+                      : 'bg-white text-slate-800 rounded-bl-lg'
+                    }`}
+                >
+                  {isAI && !isMe && (
+                    <div className="flex items-center gap-1.5 mb-1">
+                      <Bot className="w-3.5 h-3.5 text-purple-500" />
+                      <span className="text-[10px] font-sans font-bold text-purple-600">Micha AI</span>
+                    </div>
+                  )}
+                  <p className="whitespace-pre-wrap break-words [overflow-wrap:anywhere]">{msg.content}</p>
+                </div>
+              )}
+              {detectedTradeId && (
+                <button
+                  type="button"
+                  onClick={() => navigate(`/trade/${detectedTradeId}`)}
+                  className={`max-w-[82%] w-72 rounded-2xl border shadow-sm hover:shadow-md transition-all text-left cursor-pointer overflow-hidden p-3 ${
+                    isMe ? 'bg-purple-50 border-purple-200' : 'bg-white border-purple-200'
                   }`}
-              >
-                {isAI && !isMe && (
-                  <div className="flex items-center gap-1.5 mb-1">
-                    <Bot className="w-3.5 h-3.5 text-purple-500" />
-                    <span className="text-[10px] font-sans font-bold text-purple-600">Micha AI</span>
+                >
+                  <div className="flex items-center justify-between text-[9px] font-bold text-purple-700 uppercase tracking-wide mb-1">
+                    <span>Shared Trade</span>
+                    <span className="px-1.5 py-0.5 rounded-full bg-purple-100 text-purple-700">Tap to open</span>
                   </div>
-                )}
-                <p className="whitespace-pre-wrap">{msg.content}</p>
-              </div>
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-9 h-9 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center shrink-0">
+                      <Package className="w-4 h-4" />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-xs font-bold text-slate-900 truncate">
+                        Trade #{detectedTradeId.slice(0, 8).toUpperCase()}
+                      </p>
+                      <p className="text-[11px] text-purple-600 font-semibold">View trade details & escrow</p>
+                    </div>
+                    <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
+                  </div>
+                </button>
+              )}
               {time && (
                 <div className={`flex items-center gap-1 mt-2 px-1 ${isAI ? 'text-purple-400' : 'text-slate-400'
                   }`}>
@@ -572,6 +578,40 @@ export default function ChatWindow({
         })}
         <div ref={messagesEndRef} />
       </div>
+
+      {/* Quoted Listing Preview above input when starting an inquiry (like WhatsApp reply quote) */}
+      {enquiryTrade && (
+        <div className="shrink-0 px-3 pt-2 bg-white border-t border-slate-100">
+          <div className="flex items-center justify-between gap-2.5 bg-purple-50/60 border-l-4 border-purple-600 rounded-r-xl px-3 py-2">
+            <div className="flex items-center gap-2 min-w-0">
+              {enquiryTrade.image ? (
+                <img src={enquiryTrade.image} alt={enquiryTrade.title} className="w-8 h-8 rounded-lg object-cover shrink-0" />
+              ) : (
+                <Package className="w-4 h-4 text-purple-600 shrink-0" />
+              )}
+              <div className="min-w-0">
+                <p className="text-[11px] font-bold text-slate-900 truncate">{enquiryTrade.title}</p>
+                <p className="text-[10px] font-extrabold text-purple-700">
+                  ₦{Number(enquiryTrade.amount || 0).toLocaleString()}
+                </p>
+              </div>
+            </div>
+            {selectedRoom.messages.length === 0 && (
+              <button
+                type="button"
+                onClick={() =>
+                  setMessageText(
+                    `Hi @${selectedRoom.participantUsername}, I'm interested in "${enquiryTrade.title}" (₦${Number(enquiryTrade.amount || 0).toLocaleString()}). What's your best price?`
+                  )
+                }
+                className="text-[10px] font-bold text-purple-700 bg-white px-2.5 py-1 rounded-lg border border-purple-200 hover:bg-purple-50 shrink-0 cursor-pointer"
+              >
+                Ask price
+              </button>
+            )}
+          </div>
+        </div>
+      )}
 
       <form
         onSubmit={onSend}

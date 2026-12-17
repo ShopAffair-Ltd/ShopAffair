@@ -110,15 +110,23 @@ export default function ChatView({ onChatSelect, onChatPartnerName }: ChatViewPr
     e.preventDefault();
     if (!selectedRoom || !messageText.trim()) return;
 
+    const trimmed = messageText.trim();
     let tradeIdToShare: string | undefined = undefined;
-    if (enquiryTrade?.id) {
+
+    // 1) Detect pasted trade link like https://www.shopaffair.shop/trade/<uuid> or /trade?open=<uuid>
+    const tradeUrlMatch = trimmed.match(
+      /(?:https?:\/\/[^\s]+)?\/trade(?:\/|\?open=)([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i
+    );
+    if (tradeUrlMatch?.[1]) {
+      tradeIdToShare = tradeUrlMatch[1];
+    } else if (enquiryTrade?.id) {
       const cleanId = String(enquiryTrade.id).replace(/^trade:/, '');
       if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(cleanId)) {
         tradeIdToShare = cleanId;
       }
     }
 
-    sendMessage(selectedRoom.id, messageText.trim(), { sharedTradeId: tradeIdToShare });
+    sendMessage(selectedRoom.id, trimmed, { sharedTradeId: tradeIdToShare });
     setMessageText('');
   };
 
