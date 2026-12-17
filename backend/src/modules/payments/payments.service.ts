@@ -537,8 +537,8 @@ export const subscribeToStorePlan = async (userId: string, planId: StorePlanId, 
   if (!user) {
     throw new ApiError(404, 'User not found');
   }
-  if (user.role !== 'seller') {
-    throw new ApiError(403, `Only sellers can subscribe to the ${plan.name}`);
+  if (user.role !== 'buyer' && user.role !== 'seller') {
+    throw new ApiError(403, `Only buyer or seller accounts can subscribe to the ${plan.name}`);
   }
 
   // Enforce 3-month minimum for Trial Plan
@@ -604,6 +604,7 @@ export const subscribeToStorePlan = async (userId: string, planId: StorePlanId, 
       data: {
         ...(fromPromo.greaterThan(0) ? { promoBalance: { decrement: fromPromo } } : {}),
         walletBalance: { decrement: fromWallet },
+        ...(fresh.role === 'buyer' ? { role: 'seller' } : {}),
         isPro: true,
         storePlan: plan.id
       }

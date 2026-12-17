@@ -41,7 +41,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
     try {
       await subscribeToStorePlan(plan, months);
-      updateUser({ ...user, isPro: true, storePlan: plan });
+      updateUser({
+        ...user,
+        role: user.role === 'buyer' ? 'seller' : user.role,
+        isPro: true,
+        storePlan: plan
+      });
       setStoreUpgradeOpen(false);
       setSelectedStorePlan(null);
       return true;
