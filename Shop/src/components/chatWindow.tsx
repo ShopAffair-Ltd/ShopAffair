@@ -493,53 +493,68 @@ export default function ChatWindow({
               trimmedContent.startsWith('Shared a trade:') ||
               /^(?:https?:\/\/[^\s]+)?\/trade(?:\/|\?open=)[0-9a-f-]{36}\/?$/i.test(trimmedContent);
             return (
-              <div key={msg.id} className={`flex flex-col ${isMe ? 'items-end' : 'items-start'} gap-1.5`}>
-                {!isOnlyTradeLink && (
-                  <div
-                    className={`max-w-[82%] overflow-hidden rounded-[22px] px-4 py-2.5 text-[14px] leading-relaxed font-sans ${
-                      isMe ? 'bg-purple-600 text-white rounded-br-lg' : 'bg-white text-slate-800 rounded-bl-lg'
-                    }`}
-                  >
-                    <p className="whitespace-pre-wrap break-words [overflow-wrap:anywhere]">{msg.content}</p>
-                  </div>
-                )}
-                <button
-                  type="button"
-                  onClick={() => {
-                    const rawId = String(trade.id || '').replace(/^trade:/, '');
-                    navigate(`/trade/${rawId}`);
-                  }}
-                  className={`max-w-[82%] w-72 rounded-2xl border shadow-sm hover:shadow-md transition-all text-left cursor-pointer overflow-hidden p-3 ${
+              <div key={msg.id} className={`flex flex-col ${isMe ? 'items-end' : 'items-start'} gap-1`}>
+                <div
+                  className={`max-w-[82%] w-72 overflow-hidden rounded-2xl shadow-xs ${
                     isMe
-                      ? 'bg-purple-50 border-purple-200'
-                      : 'bg-white border-amber-200/80'
+                      ? 'bg-purple-600 text-white rounded-br-md'
+                      : 'bg-white text-slate-800 border border-slate-200/80 rounded-bl-md'
                   }`}
                 >
-                  <div className="flex items-center justify-between text-[9px] font-bold text-purple-800 uppercase tracking-wide mb-1.5">
-                    <span>Trade Card</span>
-                    <span className="px-1.5 py-0.5 rounded-full bg-purple-100 text-purple-800">
-                      {trade.status || 'Active'}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <div className="w-11 h-11 rounded-xl bg-slate-50 border border-slate-100 overflow-hidden shrink-0 flex items-center justify-center">
+                  {/* Highlighted Trade Card sits on top inside the bubble */}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const rawId = String(trade.id || '').replace(/^trade:/, '');
+                      navigate(`/trade/${rawId}`);
+                    }}
+                    className={`w-full text-left cursor-pointer transition-colors p-2.5 flex items-center gap-2.5 border-l-4 ${
+                      isMe
+                        ? 'bg-purple-700/60 hover:bg-purple-700/80 border-purple-200'
+                        : 'bg-purple-50/80 hover:bg-purple-100/70 border-purple-600'
+                    }`}
+                  >
+                    <div className="w-10 h-10 rounded-lg bg-white/90 overflow-hidden shrink-0 flex items-center justify-center">
                       {trade.image ? (
                         <img src={trade.image} alt={trade.title} className="w-full h-full object-cover" />
                       ) : (
-                        <Package className="w-5 h-5 text-purple-500" />
+                        <Package className="w-4 h-4 text-purple-600" />
                       )}
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="text-xs font-sans font-bold text-slate-800 truncate">{trade.title}</p>
-                      <p className="text-sm font-sans font-black text-purple-600 mt-0.5">
+                      <div className="flex items-center justify-between gap-1">
+                        <span className={`text-[9px] font-bold uppercase tracking-wide ${isMe ? 'text-purple-200' : 'text-purple-700'}`}>
+                          {trade.status || 'Trade'}
+                        </span>
+                      </div>
+                      <p className={`text-xs font-sans font-bold truncate ${isMe ? 'text-white' : 'text-slate-900'}`}>
+                        {trade.title}
+                      </p>
+                      <p className={`text-xs font-sans font-black ${isMe ? 'text-purple-100' : 'text-purple-700'}`}>
                         ₦{Number(trade.amount || 0).toLocaleString()}
                       </p>
                     </div>
-                    <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
-                  </div>
-                </button>
+                    <ChevronRight className={`w-4 h-4 shrink-0 ${isMe ? 'text-purple-200' : 'text-slate-400'}`} />
+                  </button>
+
+                  {/* Sent text sits right underneath the highlighted trade card */}
+                  {!isOnlyTradeLink && (
+                    <div className="px-3.5 py-2.5 text-[14px] leading-relaxed font-sans">
+                      <p className="whitespace-pre-wrap break-words [overflow-wrap:anywhere]">{msg.content}</p>
+                    </div>
+                  )}
+                </div>
                 {time && (
-                  <span className="text-[12px] font-sans px-1 text-slate-400">{time}</span>
+                  <div className="flex items-center gap-1 mt-1 px-1 text-slate-400">
+                    <span className="text-[12px] font-sans">{time}</span>
+                    {isMe && !msg.id.startsWith('temp_') && (
+                      msg.isRead ? (
+                        <CheckCheck className="w-3.5 h-3.5 text-purple-500" />
+                      ) : (
+                        <Check className="w-3.5 h-3.5 text-slate-400" />
+                      )
+                    )}
+                  </div>
                 )}
               </div>
             );
