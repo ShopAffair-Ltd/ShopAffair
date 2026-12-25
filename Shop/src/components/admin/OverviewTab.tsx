@@ -18,36 +18,97 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({ trades, setActiveSecti
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div className="bg-[#020617] p-4 rounded-2xl border border-slate-800">
-          <span className="text-[9px] text-slate-400 font-bold uppercase block">Total Escrow Volume</span>
-          <strong className="text-lg font-black text-white block mt-1">₦{Number(overview?.totalVolume ?? 0).toLocaleString()}</strong>
-          <span className="text-[8px] text-slate-500 font-mono">Completed trades</span>
-        </div>
-        <div className="bg-[#020617] p-4 rounded-2xl border border-slate-800">
+        <button
+          type="button"
+          onClick={() => setActiveSection('Orders')}
+          className="bg-[#020617] p-4 rounded-2xl border border-slate-800 text-left hover:border-purple-500/50 transition-colors cursor-pointer"
+        >
+          <span className="text-[9px] text-slate-400 font-bold uppercase block">Total Sales & Escrow</span>
+          <strong className="text-lg font-black text-white block mt-1">
+            ₦{Number(overview?.totalSalesAmount ?? overview?.totalVolume ?? 0).toLocaleString()}
+          </strong>
+          <span className="text-[8px] text-slate-500 font-mono">
+            Escrow ₦{Number(overview?.totalVolume ?? 0).toLocaleString()} • Orders ₦{Number(overview?.orderVolume ?? 0).toLocaleString()}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveSection('Payments')}
+          className="bg-[#020617] p-4 rounded-2xl border border-slate-800 text-left hover:border-purple-500/50 transition-colors cursor-pointer"
+        >
+          <span className="text-[9px] text-slate-400 font-bold uppercase block">Platform Revenue</span>
+          <strong className="text-lg font-black text-emerald-400 block mt-1">
+            ₦{(Number(overview?.platformFees ?? 0) + Number(overview?.subscriptionRevenue ?? 0)).toLocaleString()}
+          </strong>
+          <span className="text-[8px] text-slate-500 font-mono">
+            Fees ₦{Number(overview?.platformFees ?? 0).toLocaleString()} • Plans ₦{Number(overview?.subscriptionRevenue ?? 0).toLocaleString()}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveSection('Users')}
+          className="bg-[#020617] p-4 rounded-2xl border border-slate-800 text-left hover:border-purple-500/50 transition-colors cursor-pointer"
+        >
           <span className="text-[9px] text-slate-400 font-bold uppercase block">Total Users</span>
           <strong className="text-lg font-black text-white block mt-1">{overview?.userCount ?? 0}</strong>
-          <span className="text-[8px] text-slate-500 font-mono">Registered on platform</span>
-        </div>
-        <div className="bg-[#020617] p-4 rounded-2xl border border-slate-800">
+          <span className="text-[8px] text-slate-500 font-mono">{overview?.sellerCount ?? 0} sellers registered</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveSection('Orders')}
+          className="bg-[#020617] p-4 rounded-2xl border border-slate-800 text-left hover:border-purple-500/50 transition-colors cursor-pointer"
+        >
+          <span className="text-[9px] text-slate-400 font-bold uppercase block">Trades & Orders</span>
+          <strong className="text-lg font-black text-purple-400 block mt-1">
+            {(overview?.tradeCount ?? 0) + (overview?.orderCount ?? 0)}
+          </strong>
+          <span className="text-[8px] text-slate-500 font-mono">
+            {overview?.tradeCount ?? 0} trades • {overview?.orderCount ?? 0} orders
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveSection('Disputes')}
+          className="bg-[#020617] p-4 rounded-2xl border border-slate-800 text-left hover:border-amber-500/50 transition-colors cursor-pointer"
+        >
           <span className="text-[9px] text-slate-400 font-bold uppercase block">Disputed Cases</span>
           <strong className="text-lg font-black text-amber-500 block mt-1">{overview?.disputedCount ?? 0}</strong>
           <span className="text-[8px] text-slate-500 font-mono">Flagged trade overrides</span>
-        </div>
-        <div className="bg-[#020617] p-4 rounded-2xl border border-slate-800">
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveSection('Users')}
+          className="bg-[#020617] p-4 rounded-2xl border border-slate-800 text-left hover:border-emerald-500/50 transition-colors cursor-pointer"
+        >
           <span className="text-[9px] text-slate-400 font-bold uppercase block">KYC Document Queue</span>
           <strong className="text-lg font-black text-emerald-500 block mt-1">{overview?.pendingKycCount ?? 0}</strong>
           <span className="text-[8px] text-slate-500 font-mono">Verification applicants</span>
-        </div>
-        <div className="bg-[#020617] p-4 rounded-2xl border border-slate-800">
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveSection('Pending Groups')}
+          className="bg-[#020617] p-4 rounded-2xl border border-slate-800 text-left hover:border-purple-500/50 transition-colors cursor-pointer"
+        >
           <span className="text-[9px] text-slate-400 font-bold uppercase block">Pending Groups</span>
           <strong className="text-lg font-black text-purple-400 block mt-1">{overview?.pendingGroupsCount ?? 0}</strong>
           <span className="text-[8px] text-slate-500 font-mono">Awaiting approval</span>
-        </div>
-        <div className="bg-[#020617] p-4 rounded-2xl border border-slate-800">
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveSection('Users')}
+          className="bg-[#020617] p-4 rounded-2xl border border-slate-800 text-left hover:border-rose-500/50 transition-colors cursor-pointer"
+        >
           <span className="text-[9px] text-slate-400 font-bold uppercase block">Frozen Accounts</span>
           <strong className="text-lg font-black text-rose-400 block mt-1">{overview?.frozenCount ?? 0}</strong>
           <span className="text-[8px] text-slate-500 font-mono">Currently suspended</span>
-        </div>
+        </button>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

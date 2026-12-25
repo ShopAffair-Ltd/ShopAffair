@@ -56,9 +56,15 @@ export const resumeTrade = async (tradeId: string): Promise<void> => {
 
 export interface DashboardOverview {
   userCount: number;
+  sellerCount?: number;
   tradeCount: number;
+  orderCount?: number;
   disputedCount: number;
   totalVolume: string | number;
+  orderVolume?: string | number;
+  totalSalesAmount?: string | number;
+  platformFees?: string | number;
+  subscriptionRevenue?: string | number;
   pendingKycCount: number;
   pendingGroupsCount: number;
   frozenCount: number;
@@ -66,6 +72,47 @@ export interface DashboardOverview {
 
 export const fetchDashboard = async (): Promise<DashboardOverview> => {
   const { data } = await api.get<DashboardOverview>('/admin/dashboard');
+  return data;
+};
+
+export interface AdminDirectoryUser {
+  id: string;
+  tempId: string;
+  name: string;
+  username: string;
+  email: string;
+  role: 'buyer' | 'seller' | 'support' | 'admin';
+  verificationStatus: string;
+  walletBalance: string | number;
+  promoBalance: string | number;
+  isPro: boolean;
+  storePlan: string | null;
+  isFrozen: boolean;
+  frozenReason: string | null;
+  transfersFrozen: boolean;
+  transfersFrozenReason: string | null;
+  withdrawalsFrozen: boolean;
+  withdrawalsFrozenReason: string | null;
+  totalSales: number;
+  totalTrades: number | null;
+  completedTrades: number | null;
+  rating: number;
+  reviewsCount: number;
+  createdAt: string;
+  lastSeenAt: string | null;
+}
+
+export const fetchAllUsers = async (params: {
+  q?: string;
+  role?: string;
+  status?: string;
+  page?: number;
+  limit?: number;
+} = {}) => {
+  const { data } = await api.get<{
+    items: AdminDirectoryUser[];
+    pagination: { page: number; limit: number; total: number; totalPages: number };
+  }>('/admin/users', { params });
   return data;
 };
 

@@ -23,7 +23,8 @@ import {
   listVendors,
   listProductCategories,
   getSystemHealth,
-  updateUserRole
+  updateUserRole,
+  listAllUsers
 } from './admin.service';
 
 const requireUser = (req: Request) => {
@@ -165,4 +166,14 @@ export const setUserRole = asyncHandler(async (req: Request, res: Response) => {
   const { role } = updateUserRoleSchema.parse(req.body);
   const user = await updateUserRole(userId, role, admin.id);
   res.status(200).json({ user });
+});
+
+export const getAllUsers = asyncHandler(async (req: Request, res: Response) => {
+  const q = typeof req.query.q === 'string' ? req.query.q : undefined;
+  const role = typeof req.query.role === 'string' ? req.query.role : undefined;
+  const status = typeof req.query.status === 'string' ? req.query.status : undefined;
+  const page = Number(req.query.page ?? 1);
+  const limit = Number(req.query.limit ?? 30);
+  const result = await listAllUsers({ q, role, status, page, limit });
+  res.status(200).json(result);
 });

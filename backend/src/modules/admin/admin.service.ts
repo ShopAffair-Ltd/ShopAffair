@@ -249,25 +249,122 @@ export const createAuditLog = async (actorId: string, action: string, details: s
 // ---- Dashboard / analytics ----
 
 export const getDashboardOverview = async () => {
-  const [userCount, tradeCount, disputedCount, totalVolumeAgg, pendingKycCount, pendingGroupsCount, frozenCount] = await Promise.all([
-    prisma.user.count(),
+  const [
+    userCount,
+    sellerCount,
+    tradeCount,
+    orderCount,
+    disputedCount,
+    totalVolumeAgg,
+    orderVolumeAgg,
+    platformFeeAgg,
+    subscriptionAgg,
+    pendingKycCount,
+    pendingGroupsCount,
+    frozenCount
+  ] = await Promise.all([
+    prisma.user.count({ where: { isDraft: false } }),
+    prisma.user.count({ where: { isDraft: false, role: 'seller' } }),
     prisma.trade.count(),
+    prisma.order.count(),
     prisma.trade.count({ where: { status: 'DISPUTED' } }),
     prisma.trade.aggregate({ where: { status: 'COMPLETED' }, _sum: { amount: true } }),
+    prisma.order.aggregate({ where: { status: { in: ['PAID', 'SHIPPED', 'DELIVERED'] } }, _sum: { price: true } }),
+    prisma.walletTransaction.aggregate({ where: { type: 'PLATFORM_FEE', status: 'SUCCESS' }, _sum: { amount: true } }),
+    prisma.walletTransaction.aggregate({ where: { type: 'SUBSCRIPTION', status: 'SUCCESS' }, _sum: { amount: true } }),
     prisma.user.count({ where: { verificationStatus: 'PENDING' } }),
     prisma.chatRoom.count({ where: { type: { in: [ChatRoomType.COMMUNITY, ChatRoomType.GROUP] }, approvalStatus: 'PENDING' } }),
     prisma.user.count({ where: { isFrozen: true } })
   ]);
 
+  const completedTradeVolume = Number(totalVolumeAgg._sum.amount ?? 0);
+  const completedOrderVolume = Number(orderVolumeAgg._sum.price ?? 0);
+
   return {
     userCount,
+    sellerCount,
     tradeCount,
+    orderCount,
     disputedCount,
-    totalVolume: totalVolumeAgg._sum.amount ?? 0,
+    totalVolume: completedTradeVolume,
+    orderVolume: completedOrderVolume,
+    totalSalesAmount: completedTradeVolume + completedOrderVolume,
+    platformFees: Number(platformFeeAgg._sum.amount ?? 0),
+    subscriptionRevenue: Number(subscriptionAgg._sum.amount ?? 0),
     pendingKycCount,
     pendingGroupsCount,
     frozenCount
   };
+};
+
+export const listAllUsers = async (params: { q?: string; role?: string; status?: string; page: number; limit: number }) => {
+  const { q, role, status, page, limit } = params;
+  const where: Prisma.UserWhereInput = { isDraft: false };
+
+  if (role && role !== 'all') {
+    where.role = role as Prisma.EnumUserRoleFilter['equals'];
+  }
+  if (status === 'frozen') {
+    where.isFrozen = true;
+  } else if (status === 'restricted') {
+    where.OR = [{ transfersFrozen: true }, { withdrawalsFrozen: true }];
+  } else if (status === 'verified') {
+    where.verificationStatus = 'VERIFIED';
+  }
+
+  if (q?.trim()) {
+    const term = q.trim();
+    const searchOr: Prisma.UserWhereInput[] = [
+      { name: { contains: term, mode: 'insensitive' } },
+      { username: { contains: term, mode: 'insensitive' } },
+      { email: { contains: term, mode: 'insensitive' } },
+      { id: { equals: term } }
+    ];
+    if (where.OR) {
+      where.AND = [{ OR: where.OR }, { OR: searchOr }];
+      delete where.OR;
+    } else {
+      where.OR = searchOr;
+    }
+  }
+
+  const [items, total] = await Promise.all([
+    prisma.user.findMany({
+      where,
+      orderBy: { createdAt: 'desc' },
+      skip: (page - 1) * limit,
+      take: limit,
+      select: {
+        id: true,
+        tempId: true,
+        name: true,
+        username: true,
+        email: true,
+        role: true,
+        verificationStatus: true,
+        walletBalance: true,
+        promoBalance: true,
+        isPro: true,
+        storePlan: true,
+        isFrozen: true,
+        frozenReason: true,
+        transfersFrozen: true,
+        transfersFrozenReason: true,
+        withdrawalsFrozen: true,
+        withdrawalsFrozenReason: true,
+        totalSales: true,
+        totalTrades: true,
+        completedTrades: true,
+        rating: true,
+        reviewsCount: true,
+        createdAt: true,
+        lastSeenAt: true
+      }
+    }),
+    prisma.user.count({ where })
+  ]);
+
+  return { items, pagination: { page, limit, total, totalPages: Math.ceil(total / limit) } };
 };
 
 // ---- Products / Categories / Reviews (admin listing + moderation) ----
